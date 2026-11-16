@@ -9,3 +9,8 @@ outputs/
 .idea/
 *.tmp
 *.zip
+
+# E2E test runtime
+.e2e/
+tests/artifacts/
+__pycache__/

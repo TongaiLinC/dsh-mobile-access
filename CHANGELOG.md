@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0] - 2026-11-16
+
+PWA 安装式 App + Tailscale 一键远程访问（出差可用）：
+
+- **PWA（安装式 App）**：新增 `lib/pwa.js` 与 `lib/assets/`——Web App Manifest（standalone、192/512 + maskable 图标）、Service Worker（`/dsh-mobile/sw.js`，scope `/`，仅离线导航兜底、不缓存前端 bundle）、离线页 `/dsh-mobile/offline.html`、iOS 启动图与 apple-touch 图标；`tapIndex` 注入 manifest / `theme-color` / `apple-mobile-web-app-*` / 启动图 / `viewport-fit=cover`；手机端新增安装引导（Android `beforeinstallprompt`、iOS「分享 → 添加到主屏幕」步骤弹层，7 天静默）
+- **Tailscale 一键远程访问**：PC 面板新增「远程访问 · 手机 App」卡片——显示 Tailscale 连接状态（BackendState / 机器名 / 100.x 地址 / 登录链接），一键「开启远程访问」自动启动网关 + `tailscale serve --bg <proxyPort>`，生成 `https://<机器名>.ts.net/` 地址与二维码；「关闭远程访问」执行 `tailscale serve reset`；`autoRemote` 持久化，DSH 重启自动恢复；Tailscale 未启动时自动拉起客户端并轮询（解决 Windows 上 `tailscale up/login` 静默失败问题）
+- **新增 API**：`GET /dsh-mobile/manifest.webmanifest`、`GET /dsh-mobile/sw.js`（带 `Service-Worker-Allowed: /`）、`GET /dsh-mobile/offline.html`、`GET /dsh-mobile/assets/<name>`（白名单，无路径穿越）；`GET /dsh-mobile/api/state` 新增 `remote.tailscale` / `remote.autoRemote`；管理接口新增 `remote-start` / `remote-stop` / `tailscale-start`（仍受本机 token 校验）
+- **安装到主屏幕后会话保持**：设备 ID 以 cookie 兜底（iOS 主屏幕 App 与 Safari 共享 cookie，不会因 localStorage 隔离而重复审批）
+- **文档**：README 新增「远程访问：出差不带电脑」「PWA 安装式 App」章节与桌面版（desktop profile）安装说明、更新/重装说明；新增 `tests/` E2E 测试（Playwright + 系统 Chrome + 隔离 DSH 实例，E2E_V2 / E2E_REMOTE_TS 开关）
+- 动态版 `dsh-mobile-access.js` 仍保持 v1.0.5 功能（进程级临时使用，PWA / 远程访问依赖静态插件形态）
+
 ## [1.0.5] - 2026-08-23
 
 安全加固（安全审计修复）：

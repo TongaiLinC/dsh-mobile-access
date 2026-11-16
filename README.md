@@ -2,9 +2,9 @@
 
 # 📱 dsh-mobile-access
 
-**DeepSeek Harness 移动端访问插件**
+**DeepSeek Harness 移动端访问插件 · v2.0**
 
-让手机 / 平板通过局域网或 VPN 访问 DeepSeek Harness Web GUI，内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
+让手机 / 平板通过局域网、VPN **或 Tailscale 加密隧道**访问 DeepSeek Harness Web GUI，并可**添加到主屏幕当作独立 App 全屏使用**（PWA）；内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-brightgreen)](https://github.com/topics/dsh-plugin)
@@ -25,6 +25,8 @@ DeepSeek Harness 的 Web 服务器出于安全设计只绑定 `127.0.0.1`，且�
 - [✦ 功能特性](#功能特性)
 - [✦ 开始使用（安装）](#开始使用安装)
 - [✦ 快速上手](#快速上手)
+- [✦ 远程访问：出差不带电脑（Tailscale + PWA App）](#远程访问出差不带电脑tailscale--pwa-app)
+- [✦ PWA 安装式 App（技术说明）](#pwa-安装式-app技术说明)
 - [✦ 工作原理](#工作原理)
 - [✦ 常见问题](#常见问题)
 - [✦ 三方插件适配](#三方插件适配)
@@ -36,6 +38,8 @@ DeepSeek Harness 的 Web 服务器出于安全设计只绑定 `127.0.0.1`，且�
 ## 功能特性
 
 - ✅ **PC 端审批门禁**：手机设备首次访问必须由 PC 端批准后才能使用；支持批准 / 拒绝 / 撤销 / 恢复 / 删除 / **取消授权并删除**（撤销 + 清记录一步到位）
+- ✅ **PWA 安装式 App（v2.0）**：手机 / 平板「添加到主屏幕」后全屏无地址栏，专属图标 + iOS 启动图 + 离线兜底页；无需上架应用商店，iPhone / iPad / 安卓通用
+- ✅ **Tailscale 一键远程访问（v2.0）**：PC 面板点「开启远程访问」自动启动网关并执行 `tailscale serve`，生成 `https://<机器名>.ts.net/` 地址与二维码；手机装 Tailscale 登录同一账号即可在任意网络（出差 / 4G / 酒店 Wi-Fi）访问，不向公网暴露端口，HTTPS 证书自动签发
 - ✅ **局域网 / VPN / 公网自动识别**：按访问来源自动分类（LAN / VPN / 公网直连），网络环境变化时手机端弹窗询问是否切换
 - ✅ **外网安全访问**：公网直连会提示改用 Tailscale / ZeroTier；可开启「禁止公网直连」策略强制走 VPN
 - ✅ **手机扫码直达**：PC 面板内嵌二维码（纯 JS 生成的 QR，无任何外部依赖），扫码即访问
@@ -57,9 +61,18 @@ DeepSeek Harness 的 Web 服务器出于安全设计只绑定 `127.0.0.1`，且�
 # 本地目录安装（开发）
 dsh plugin --profile web add dsh-mobile-access
 
-# 或从 GitHub 安装（锁定发布版本 v1.0.5）
-dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v1.0.5
+# 或从 GitHub 安装（锁定发布版本）
+dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v2.0.0
 ```
+
+> **桌面版（DeepSeek Harness Desktop）**：profile 名为 `desktop`，安装后**重启桌面端**生效：
+>
+> ```bash
+> dsh plugin --profile desktop add dsh-mobile-access
+> # 本地开发：dsh plugin --profile desktop add "file:D:/path/to/dsh-mobile-access"
+> ```
+>
+> 更新源目录代码后：若只改文件未改版本号，pnpm 可能复用旧拷贝——请重新执行一次 `dsh plugin --profile <name> add "file:<路径>"`（或先 `remove` 再 `add`）；发布新版本号时在 profile 目录 `pnpm install` 即可刷新。（pnpm 对 `file:` 依赖采用拷贝布局，不会自动跟随源目录改动）
 
 ### 方式二：手动编辑 profile（与现有插件一致）
 
@@ -85,10 +98,10 @@ dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-acce
 
 ### 环境要求
 
-- DeepSeek Harness（Web GUI 版），使用 Cordis 插件体系
+- DeepSeek Harness（Web GUI 版 / Desktop 版），使用 Cordis 插件体系
 - 运行 DSH 的 PC 与本机网络环境（Windows / macOS / Linux 均可，地址枚举自动适配）
-- 手机与 PC 处于同一局域网（局域网访问），或两端安装 Tailscale / ZeroTier（VPN 访问）
-- Windows 用户：防火墙需放行网关端口（默认 `3081`，TCP 入站）
+- 手机与 PC 处于同一局域网（局域网访问），或两端安装 Tailscale / ZeroTier（VPN 访问）；出差远程访问推荐 Tailscale（v2.0 支持一键 `tailscale serve`）
+- Windows 用户：防火墙需放行网关端口（默认 `3081`，TCP 入站；仅局域网访问需要，Tailscale 远程访问走本机回环转发）
 
 ### 开发环境
 
@@ -97,7 +110,14 @@ dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-acce
 - 主要模型：`deepseek-v4-flash`（Max 模式）
 - 辅助模型：`deepseek-v4-pro`（Max 模式）
 
-移动端适配均通过 Playwright 真实浏览器（iPhone / 安卓视口）断言验证。
+移动端适配均通过 Playwright 真实浏览器（iPhone / 安卓视口）断言验证。v2.0 起仓库内置可重复 E2E：
+
+```bash
+# 需要 Node 20+、system Chrome；首次会自动安装 playwright-core 到 .e2e/
+node tests/e2e.mjs                 # 基线：PC/手机视口、门禁、代理、注入
+E2E_V2=1 node tests/e2e.mjs        # 追加 PWA / 远程访问只读断言
+E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开关链路（会临时改动并恢复本机 serve 配置）
+```
 
 ---
 
@@ -142,6 +162,62 @@ dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-acce
 - **禁止公网直连**：开启后，公网来源的设备一律拦截，必须经 VPN 访问；
 - **网关端口**：修改后点「保存策略」生效。
 
+---
+
+## 远程访问：出差不带电脑（Tailscale + PWA App）
+
+> v2.0 新增。原理：手机和 PC 都登录同一个 Tailscale 账号（WireGuard 加密隧道），PC 端执行 `tailscale serve --bg <网关端口>` 把本机网关代理发布成 `https://<机器名>.<tailnet>.ts.net/`——只有你账号内的设备能访问，不向公网暴露端口，TLS 证书自动签发。
+
+### 1. 一次性准备（PC + 手机各装一次）
+
+1. PC 安装 [Tailscale](https://tailscale.com/download) 并登录（Windows 托盘图标显示「已连接」即正常）；
+2. 手机 / 平板安装 Tailscale（App Store / 应用商店搜索 Tailscale），登录**同一账号**；
+3. PC 端面板「远程访问」卡片显示 **Tailscale 已连接**（含机器名与 `100.x` 地址）。
+
+### 2. PC 端：一键开启远程访问
+
+打开右下角「📱」→「远程访问 · 手机 App」：
+
+1. 点 **「开启远程访问」**——自动启动网关 + `tailscale serve`，成功后显示 `https://<机器名>.ts.net/` 与二维码；
+2. 状态持久化（`autoRemote`），DSH 下次启动自动恢复；
+3. 点 **「关闭远程访问」** 执行 `tailscale serve reset`，远程入口立即失效。
+
+> 未登录 / 未启动 Tailscale 时，面板会显示「启动 Tailscale」按钮，点击后自动拉起客户端并轮询状态（Windows 上托盘程序未运行时 `tailscale up/login` 会静默失败，插件已处理）。
+
+### 3. 手机 / 平板：打开并安装成 App
+
+1. 手机浏览器打开面板上的 `https://…ts.net/` 地址（或扫码）；
+2. 首次访问走门禁：PC 面板「设备审批」点 **「批准」**（约 3 秒内放行）；
+3. **安装到主屏幕**：
+   - **iPhone / iPad（Safari）**：底部分享按钮 → 下滑选择「添加到主屏幕」→「添加」；
+   - **安卓（Chrome / Edge）**：右上角菜单 →「安装应用」/「添加到主屏幕」；
+4. 桌面出现 **DSH** 图标，点开即全屏使用（独立窗口、无地址栏、专属启动图）。
+
+### 4. 出差时怎么用
+
+- 手机 4G / 5G、酒店 Wi-Fi 均可（Tailscale 走加密隧道，**不需要公网 IP / 端口映射 / DDNS**）；
+- PC 保持开机 + DSH 运行 + Tailscale 已连接即可；手机断网重连后自动恢复；
+- 电脑未开机 / Tailscale 断开时，PWA 显示**离线页**（列出检查项），不会白屏。
+
+### 5. 卸载 / 换设备
+
+- 主屏幕图标长按删除即可（不影响桌面端插件）；
+- 换手机后旧设备仍在「设备审批」列表：点「撤销」或「取消授权并删除」；
+- 关闭远程访问：PC 面板「关闭远程访问」，或命令行 `tailscale serve reset`。
+
+---
+
+## PWA 安装式 App（技术说明）
+
+- `GET /dsh-mobile/manifest.webmanifest`：Web App Manifest（`display: standalone`，192/512 + maskable 图标）；
+- `GET /dsh-mobile/sw.js`：Service Worker（scope `/`），仅做**离线导航兜底**，不缓存 DSH 前端 bundle（避免登录态 / 哈希资源不一致）；预缓存离线页与图标；
+- `GET /dsh-mobile/offline.html`：断网 / 电脑未开机时的离线页；
+- `GET /dsh-mobile/assets/*`：图标与 iOS 启动图（白名单读取 `lib/assets/`，无路径穿越）；
+- `tapIndex` 注入 manifest、`theme-color`、`apple-mobile-web-app-*`、iOS 启动图与 `viewport-fit=cover`（全屏模式安全区）；
+- 安装引导横幅：Android 用 `beforeinstallprompt` 原生安装，iOS 用「分享 → 添加到主屏幕」步骤弹层；选择「以后再说」后 7 天内不再打扰。
+
+---
+
 ### 仓库结构
 
 ```
@@ -149,7 +225,10 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 ├── package.json                    # 包清单：dsh.bundle.patch 指向 cordis.patch.yml
 ├── cordis.patch.yml                # 组合补丁：向 profile 插入插件行
 ├── lib/index.js                    # Host 插件本体（静态 cordis 插件，ESM）
-├── dsh-mobile-access.js            # 动态版源码（code.host 函数体，用于会话内 cordis_define）
+├── lib/pwa.js                      # PWA 资源（manifest / Service Worker / 离线页 / <head> 注入 / 安装引导样式）
+├── lib/assets/                     # PWA 图标与 iOS 启动图（PNG + generate.py 可复现）
+├── dsh-mobile-access.js            # 动态版源码（code.host 函数体；仍为 v1.0.5 功能）
+├── tests/                          # E2E 测试（Playwright + 系统 Chrome + 隔离 DSH 实例）
 ├── README.md / README.en.md        # 中英双语说明
 └── CHANGELOG.md                    # 版本更新记录
 ```
@@ -159,26 +238,28 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 ## 工作原理
 
 ```
-手机 ──> http://<LAN-IP>:3081 (网关代理, 0.0.0.0)
-              │  gate 裁决（x-dshm-real-ip / x-dshm-forwarded-host 仅信任回环来源）
-              │  未批准设备 → 302 门禁页；已批准设备 → 转发
-              ▼
-        127.0.0.1:3080 主服务器（Host 改写为 127.0.0.1 以通过 /api 信任围栏）
-              │  注入 boot.js（PC 面板 / 手机门禁 / 模式弹窗 / 徽章 / QR）
-              ▼
-        状态持久化 $DSH_HOME/dsh-mobile/state.json
+手机 / 平板 ──┬─> http://<LAN-IP>:3081（局域网网关代理, 0.0.0.0）
+              └─> https://<机器名>.ts.net/（Tailscale serve, 443，仅同 tailnet 可达）
+                        │  gate 裁决（x-dshm-real-ip / x-dshm-forwarded-host 仅信任回环来源）
+                        │  未批准设备 → 302 门禁页；已批准设备 → 转发
+                        ▼
+                  127.0.0.1:3081 网关代理 ──> 127.0.0.1:3080 主服务器（Host 改写为 127.0.0.1 通过 /api 信任围栏）
+                        │  注入 boot.js（PC 面板 / 手机门禁 / 安装引导 / 模式弹窗 / 徽章 / QR）
+                        │  /dsh-mobile/{manifest.webmanifest,sw.js,offline.html,assets/*} 提供 PWA
+                        ▼
+                  状态持久化 $DSH_HOME/dsh-mobile/state.json
 ```
 
 关键机制：
 
-- `webServer.tapIndex` 向每个 GUI 页面注入 `/dsh-mobile/api/boot.js`（PC 面板、手机门禁、模式弹窗、二维码），并在 `<head>` 顶部注入 `crypto.randomUUID` 补丁（手机经 `http://<IP>` 访问属非安全上下文，产品多处 UI 依赖该 API，缺失会崩溃）；
-- `webServer.register` 提供 `/dsh-mobile/api/*` 接口与 `/dsh-mobile/gate.html` 门禁页；
-- `subprocess` 派生 node 网关代理进程，转发 HTTP 与 WebSocket（含 101 升级握手）；
-- 设备审批、策略、模式选择通过 `fs` 持久化。
+- `webServer.tapIndex` 向每个 GUI 页面注入 `/dsh-mobile/api/boot.js`（PC 面板、手机门禁、模式弹窗、二维码、PWA 安装引导），并在 `<head>` 注入 `crypto.randomUUID` 补丁（手机经 `http://<IP>` 访问属非安全上下文，产品多处 UI 依赖该 API，缺失会崩溃）与 PWA `<head>`（manifest / 图标 / 启动图 / 主题色 / `viewport-fit=cover`）；
+- `webServer.register` 提供 `/dsh-mobile/api/*` 接口、`/dsh-mobile/gate.html` 门禁页与 PWA 静态资源；
+- `subprocess` 派生 node 网关代理进程，转发 HTTP 与 WebSocket（含 101 升级握手）；同时调用 `tailscale status/serve` CLI 实现一键远程访问；
+- 设备审批、策略、模式选择、远程访问开关（`autoRemote`）通过 `fs` 持久化。
 
 ---
 
-## 安全模型（v1.0.5 加固）
+## 安全模型（v2.0）
 
 管理权限与设备类型**彻底解耦**——设备判定只影响界面展示，**权限由 token 决定**。
 
@@ -199,6 +280,13 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 
 ### rc.6 浏览器认证适配
 - DSH `0.1.0-rc.6` 起对 index 请求做 `?token` 换 cookie 认证。网关代理自动用 `connection.authenticatedUrl()` 取当前进程 token、预取认证 cookie 并在转发时携带——**手机扫码（无 token）可直接进入 GUI**，无需知道 token。
+
+### 远程访问（v2.0）边界
+- `tailscale serve` 只在你的 tailnet 内发布（受 Tailscale ACL 约束），**不监听公网、无入站端口**；TLS 证书由 Tailscale 自动签发；
+- 远程入口为 HTTPS 安全上下文，PWA / Service Worker / 启动图 / 安全区均可正常使用；
+- 远程访问开关与策略仍走**本机 token 管理接口**（`adminAllowed`：token + Host 回环 + 非 wan），手机 / 平板即使已批准也无法自行开启、关闭或改端口；
+- `/dsh-mobile/*` 下的 PWA 静态资源不设门禁（图标、manifest、离线页不含敏感信息；门禁页本身也可「添加到主屏幕」），**DSH 本体与 `/api/*` 仍需设备审批**；
+- `autoRemote` 只保存布尔开关，不保存任何密钥；Tailscale 认证由 Tailscale 客户端负责。
 
 ### 已知风险与建议
 - **HTTP 明文**：网关链路无 TLS，cookie（`dshm_dev`）与对话内容可被局域网嗅探——**强烈建议通过 Tailscale / ZeroTier（WireGuard 层加密）访问**；
@@ -223,6 +311,18 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 
 **Q：改了网关端口后手机连不上？**
 保存策略后需重新**启动网关**（先停止再启动），并确认防火墙放行新端口。
+
+**Q：出差时手机打不开 `https://…ts.net/`？**
+依次检查：PC 端面板「远程访问」是否显示 **Tailscale 已连接**（未连接就点「启动 Tailscale」）；手机 Tailscale 是否已连接且与 PC **同一账号**；远程访问是否已开启（显示 HTTPS 地址与二维码）；PC 是否开机、DSH 是否运行。若显示离线页，按页面检查清单逐项排查。
+
+**Q：PWA 安装后打开是旧版 / 空白？**
+Service Worker 只做离线兜底、不缓存前端资源，正常始终最新。若异常：删除主屏幕图标 → 用浏览器重新打开远程地址并强制刷新 → 再「添加到主屏幕」。微信内置浏览器不支持 PWA 安装，请用 Safari / Chrome / Edge。
+
+**Q：开启远程访问会不会把电脑暴露到公网？**
+不会。`tailscale serve` 只在你的 tailnet 内发布（受 Tailscale ACL 约束），不监听公网、无入站端口；链路 TLS 加密，外部无法直接连接。
+
+**Q：怎么彻底关掉远程访问？**
+PC 面板点「关闭远程访问」（执行 `tailscale serve reset` 并清除 `autoRemote`）；也可手动运行 `tailscale serve reset`。
 
 ---
 
