@@ -1,7 +1,7 @@
 {
   "name": "dsh-mobile-access",
-  "version": "2.1.1",
-  "description": "DeepSeek Harness 移动端访问插件 v2.1.1：桌面端内置「手机远程访问」面板（设置页 + 悬浮按钮 + 设备审批）+ PWA 安装式 App + Tailscale 一键远程访问 + PC 审批门禁 + 网关代理 + WebSocket 实时转发 + 窄屏 UI 适配",
+  "version": "2.2.0",
+  "description": "桌面 App 侧边栏「手机远程访问」页 + 设置页：Tailscale 一键远程、设备审批与 PWA 安装式 App",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
