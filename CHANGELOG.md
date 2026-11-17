@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0] - 2026-11-17
+
+桌面端 App 内置「手机远程访问」入口（适配 DSH 0.2.x 桌面壳）：
+
+- **问题**：DSH 0.2.x 桌面 App 的主窗口改为加载 `dsh-app://app/` 内置前端（来自 app.asar 内的 dsh-web-frontend/dist），不再请求 HTTP 首页，因此旧版靠 `tapIndex` 注入的 📱 面板在桌面窗口里不出现（浏览器 Web 界面仍正常）。
+- **修复**：新增插件自带的 **Client 模块** `lib/client.js`（`package.json` 增加 `dsh.client` 与 `exports["./client"]`）：
+  - **设置 → 手机远程访问**（`settings.section`）：完整面板，显示 Tailscale 状态 / 本机域名 / 100.x 地址 / 远程地址与二维码，一键开启、关闭远程访问，启动 Tailscale，复制链接；
+  - **右下角 📱 悬浮按钮**（`shell.overlay`，仅桌面壳显示）：点击弹出同一个面板；
+  - 面板直接调用既有 `/dsh-mobile/api/state` 与 `/dsh-mobile/api/admin`（沿用本机 token 校验），无需新 API；
+  - 浏览器 Web 界面由 boot.js 接管，boot.js 会设置 `__dshmBootPanel`，客户端模块据此隐藏悬浮按钮，避免出现两个 📱。
+  - 重启 DSH 后服务（`tailscale serve`）已配置但网关进程未启动时，面板显示「已就绪，网关未运行」并提供「启动远程访问」按钮一键恢复（v2.0 重启后的常见场景）。
+- **兼容性**：Host 侧 API、PWA、Tailscale 远程访问、设备审批逻辑均不变；旧版 DSH（0.1.x / rc.6）仍走 boot.js 注入，不受影响。
+- **升级**：插件版本号变为 2.1.0，desktop profile 需要重新安装/刷新拷贝（`dsh plugin --profile desktop remove dsh-mobile-access` + `add "file:<仓库路径>"`，或用 `plugin_manager`），然后**重启 DSH 桌面端**。
+
 ## [2.0.0] - 2026-11-16
 
 PWA 安装式 App + Tailscale 一键远程访问（出差可用）：

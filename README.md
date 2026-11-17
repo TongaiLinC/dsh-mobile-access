@@ -2,9 +2,9 @@
 
 # 📱 dsh-mobile-access
 
-**DeepSeek Harness 移动端访问插件 · v2.0**
+**DeepSeek Harness 移动端访问插件 · v2.1**
 
-让手机 / 平板通过局域网、VPN **或 Tailscale 加密隧道**访问 DeepSeek Harness Web GUI，并可**添加到主屏幕当作独立 App 全屏使用**（PWA）；内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
+让手机 / 平板通过局域网、VPN **或 Tailscale 加密隧道**访问 DeepSeek Harness Web GUI，并可**添加到主屏幕当作独立 App 全屏使用**（PWA），桌面端 App 内也内置了**「设置 → 手机远程访问」页面与右下角 📱 悬浮入口**；内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-brightgreen)](https://github.com/topics/dsh-plugin)
@@ -38,6 +38,7 @@ DeepSeek Harness 的 Web 服务器出于安全设计只绑定 `127.0.0.1`，且�
 ## 功能特性
 
 - ✅ **PC 端审批门禁**：手机设备首次访问必须由 PC 端批准后才能使用；支持批准 / 拒绝 / 撤销 / 恢复 / 删除 / **取消授权并删除**（撤销 + 清记录一步到位）
+- ✅ **桌面端内置面板（v2.1）**：DSH 0.2.x 桌面 App 的窗口不再加载 HTTP index（改用 `dsh-app://` 内置前端），v2.1 新增 `dsh.client` 客户端模块：**设置 → 手机远程访问** 页面 + 右下角 📱 悬浮按钮，状态、二维码、开启/关闭远程访问、启动 Tailscale 都在 App 里点；浏览器 Web 界面仍由 boot.js 面板提供，两者不会重复
 - ✅ **PWA 安装式 App（v2.0）**：手机 / 平板「添加到主屏幕」后全屏无地址栏，专属图标 + iOS 启动图 + 离线兜底页；无需上架应用商店，iPhone / iPad / 安卓通用
 - ✅ **Tailscale 一键远程访问（v2.0）**：PC 面板点「开启远程访问」自动启动网关并执行 `tailscale serve`，生成 `https://<机器名>.ts.net/` 地址与二维码；手机装 Tailscale 登录同一账号即可在任意网络（出差 / 4G / 酒店 Wi-Fi）访问，不向公网暴露端口，HTTPS 证书自动签发
 - ✅ **局域网 / VPN / 公网自动识别**：按访问来源自动分类（LAN / VPN / 公网直连），网络环境变化时手机端弹窗询问是否切换
@@ -162,6 +163,15 @@ E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开
 - **禁止公网直连**：开启后，公网来源的设备一律拦截，必须经 VPN 访问；
 - **网关端口**：修改后点「保存策略」生效。
 
+### 7. 桌面端 App 内的入口（DSH 0.2.x）
+
+> v2.1 新增。DSH 0.2.x 桌面 App 的窗口改用 `dsh-app://` 加载内置前端，不再经过插件的 index 注入，所以旧版只在浏览器里出现的 📱 面板在桌面窗口里看不到。v2.1 增加了插件自带的 Client 模块，桌面 App 内直接可用：
+
+- **入口一（推荐）**：左下角 **设置 → 手机远程访问** —— 完整面板：Tailscale 状态、远程地址与二维码、开启/关闭远程访问、启动 Tailscale、复制链接；
+- **入口二**：右下角 **📱 悬浮按钮**（聊天界面可见）—— 点击弹出同一个面板；
+- 装好后需要**重启一次 DSH 桌面端**（Client 模块在启动时加载）；
+- 浏览器 Web 界面（`http://127.0.0.1:<port>`）仍显示原来的 📱 面板，两者逻辑一致、不会重复出现。
+
 ---
 
 ## 远程访问：出差不带电脑（Tailscale + PWA App）
@@ -225,6 +235,7 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 ├── package.json                    # 包清单：dsh.bundle.patch 指向 cordis.patch.yml
 ├── cordis.patch.yml                # 组合补丁：向 profile 插入插件行
 ├── lib/index.js                    # Host 插件本体（静态 cordis 插件，ESM）
+├── lib/client.js                   # Client 模块（v2.1）：桌面/Web 壳内的「手机远程访问」设置页与 📱 悬浮面板
 ├── lib/pwa.js                      # PWA 资源（manifest / Service Worker / 离线页 / <head> 注入 / 安装引导样式）
 ├── lib/assets/                     # PWA 图标与 iOS 启动图（PNG + generate.py 可复现）
 ├── dsh-mobile-access.js            # 动态版源码（code.host 函数体；仍为 v1.0.5 功能）
