@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-access",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "桌面 App 侧边栏「手机远程访问」页 + 设置页：Tailscale 一键远程、设备审批与 PWA 安装式 App",
   "type": "module",
   "main": "lib/index.js",
