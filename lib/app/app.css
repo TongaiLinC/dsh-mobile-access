@@ -33,6 +33,7 @@
   --backdrop: rgba(9, 15, 28, .55);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-h: 100dvh;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
@@ -88,7 +89,7 @@ input, textarea { font: inherit; color: inherit; }
 a { color: var(--accent-ink); }
 [hidden] { display: none !important; }
 
-#app { height: 100dvh; width: 100%; overflow: hidden; position: relative; }
+#app { height: var(--app-h); width: 100%; overflow: hidden; position: relative; }
 
 /* ───────── 首屏 loading ───────── */
 .boot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
@@ -98,14 +99,14 @@ a { color: var(--accent-ink); }
 @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
 
 /* ───────── 外壳 ───────── */
-.shell { display: flex; height: 100dvh; width: 100%; overflow: hidden; }
+.shell { display: flex; height: var(--app-h); width: 100%; overflow: hidden; }
 .sidebar {
   position: relative; z-index: 2;
-  width: 100%; height: 100dvh; min-width: 0;
+  width: 100%; height: var(--app-h); min-width: 0;
   display: flex; flex-direction: column;
   background: var(--bg);
 }
-.main { display: none; flex: 1; min-width: 0; height: 100dvh; flex-direction: column; background: var(--bg); position: relative; }
+.main { display: none; flex: 1; min-width: 0; height: var(--app-h); flex-direction: column; background: var(--bg); position: relative; }
 .shell[data-view="chat"] .sidebar { display: none; }
 .shell[data-view="chat"] .main { display: flex; }
 
@@ -242,8 +243,8 @@ a { color: var(--accent-ink); }
 .chatbar {
   display: flex; align-items: center; gap: 4px;
   padding: calc(var(--safe-top) + 8px) 8px 8px 6px;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  /* iOS 下父级 backdrop-filter 会把子元素文字一起模糊；顶栏用实色背景，保持标题清晰 */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0; z-index: 5;
 }
@@ -263,6 +264,7 @@ a { color: var(--accent-ink); }
 
 /* 消息 */
 .msg { margin: 0 0 16px; animation: rise .22s ease both; }
+.msg.live { animation: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .msg.user { display: flex; justify-content: flex-end; }
 .msg.user .bubble {
@@ -652,7 +654,7 @@ html[data-theme="dark"] .rec-bar { background: rgba(239, 68, 68, .12); }
 /* ───────── 平板 / 宽屏双栏 ───────── */
 @media (min-width: 900px) {
   .shell { display: flex; flex-direction: row; }
-  .shell[data-view="list"] .sidebar, .shell[data-view="chat"] .sidebar { display: flex; flex: 0 0 348px; width: 348px; height: 100dvh; border-right: 1px solid var(--border); background: var(--bg-2); }
+  .shell[data-view="list"] .sidebar, .shell[data-view="chat"] .sidebar { display: flex; flex: 0 0 348px; width: 348px; height: var(--app-h); border-right: 1px solid var(--border); background: var(--bg-2); }
   .shell[data-view="list"] .main, .shell[data-view="chat"] .main { display: flex; }
   .backbtn { display: none; }
   .chatbar { padding-left: 14px; }
@@ -719,7 +721,7 @@ html[data-theme="dark"] .rec-bar { background: rgba(239, 68, 68, .12); }
 .fab { width: 54px; height: 54px; border-radius: 18px; }
 
 /* ── 页面骨架（设置 / 插件） ── */
-.page { display: flex; flex-direction: column; height: 100dvh; min-height: 0; background: var(--bg); }
+.page { display: flex; flex-direction: column; height: var(--app-h); min-height: 0; background: var(--bg); }
 .pagehead { display: flex; align-items: center; gap: 10px; padding: calc(var(--safe-top) + 14px) 14px 8px; flex-shrink: 0; }
 .pagehead .pageback { width: 36px; height: 36px; margin-left: -6px; }
 .ph-main { flex: 1; min-width: 0; }
@@ -896,10 +898,37 @@ details.set-adv .sg-body { border-top: 1px solid var(--border); }
 .pd-doc-load, .pd-doc-none { padding: 14px 2px; font-size: 12.5px; color: var(--text-3); display: flex; align-items: center; gap: 8px; line-height: 1.5; }
 .pdetail .sheet-tall, .sheet.pdetail { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
 
+
+/* ───────────────────────── 设计台预览弹层 ───────────────────────── */
+.sheet.ds-sheet { max-height: 92dvh; display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.ds-sheet .sheet-handle, .ds-sheet h3, .ds-sheet .sh-sub { flex-shrink: 0; }
+.ds-pages { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; margin: 0 -16px 10px; padding: 2px 16px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ds-pages::-webkit-scrollbar { display: none; }
+.ds-page { flex: 0 0 auto; height: 32px; padding: 0 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.ds-page.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.ds-stage { flex: 1 1 auto; min-height: 220px; height: min(62dvh, 740px); border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface-2); overflow: hidden; }
+.ds-stage.ds-wait { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text-3); font-size: 13px; }
+.ds-stage.ds-wait .ghost-btn { width: auto; padding: 0 20px; }
+.ds-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.ds-actions { display: flex; gap: 8px; flex-shrink: 0; margin-top: 8px; }
+.ds-actions .ghost-btn { margin-top: 0; flex: 1; }
+.sheet.ds-sheet .sh-empty { flex-direction: column; text-align: center; padding: 26px 12px; }
+.spin-sm { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--surface-3); border-top-color: var(--accent); animation: spin .8s linear infinite; display: inline-block; }
+
+
+/* ── 第三方插件设置控件 ── */
+.pset-head { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .02em; padding: 6px 4px 8px; }
+.numin, .tinput, .tarea { width: 100%; box-sizing: border-box; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit; padding: 9px 11px; outline: none; -webkit-appearance: none; appearance: none; }
+.numin { width: 118px; text-align: right; font-variant-numeric: tabular-nums; }
+.tinput:focus, .tarea:focus, .numin:focus { border-color: var(--accent); background: var(--surface); }
+.tarea { resize: vertical; line-height: 1.55; min-height: 62px; font-size: 13.5px; }
+.pset .srow-ctl { max-width: 62%; }
+.pset .srow-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
 /* ── 宽屏 ── */
 @media (min-width: 900px) {
   .shell[data-view="settings"] .sidebar, .shell[data-view="plugins"] .sidebar {
-    display: flex; flex: 0 0 348px; width: 348px; height: 100dvh; border-right: 1px solid var(--border); background: var(--bg-2);
+    display: flex; flex: 0 0 348px; width: 348px; height: var(--app-h); border-right: 1px solid var(--border); background: var(--bg-2);
   }
   .shell[data-view="settings"] .main, .shell[data-view="plugins"] .main { display: flex; }
   .fab { left: auto; right: 22px; bottom: 22px; }
