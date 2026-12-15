@@ -202,7 +202,7 @@ E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开
 3. **安装到主屏幕**：
    - **iPhone / iPad（Safari）**：底部分享按钮 → 下滑选择「添加到主屏幕」→「添加」；
    - **安卓（Chrome / Edge）**：右上角菜单 →「安装应用」/「添加到主屏幕」；
-4. 桌面出现 **DSH** 图标，点开即全屏使用（独立窗口、无地址栏、专属启动图）。
+4. 桌面出现 **DSH** 图标，点开即全屏使用（独立窗口、无地址栏、专属启动图），直接进入**专属移动端界面** `/dsh-mobile/app`。
 
 ### 4. 出差时怎么用
 
@@ -218,10 +218,24 @@ E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开
 
 ---
 
+## 📱 专属移动端界面（v2.3.0 新增）
+
+手机 / 平板不再加载整页桌面 UI，而是进入**独立设计的移动端 App 页面** `/dsh-mobile/app`（原生移动交互，不是桌面版的缩放）：
+
+- **自动进入**：iPhone / Android 手机访问网关根地址时由网关 302 到 `/dsh-mobile/app`；iPad / 安卓平板由页面注入脚本检测触屏设备后同步跳转（不闪桌面 UI）。地址后加 `?desktop=1` 或移动端底部「切换到完整桌面版 ↗」可随时回到完整桌面版。
+- **会话列表**：按「今天 / 昨天 / 7 天内 / 更早」分组；显示标题（`session/projections` 异步取，缓存到本地）、最近活动时间、工作目录、运行中标记；支持实时搜索（会话标题 + 消息全文 `session/search`）和「全部 / 运行中」筛选，右上角可手动刷新。
+- **对话页**：`session/follow` WebSocket 实时流式输出（文本打字机、思考过程折叠、工具调用卡片含参数/结果/耗时态），历史消息按需分页「加载更早的消息」，Markdown 渲染（标题/列表/表格/代码块一键复制），消息来源过滤（只显示用户真正输入的消息，过滤系统注入提示词）。
+- **输入与操作**：移动端原生输入框（自动增高、Enter 发送、Shift+Enter 换行）、发送 / 运行中「停止」（`session/cancel`）、运行中发送自动排队、重命名、复制会话 ID、重新连接、切回桌面版；新建会话弹层选择最近工作目录或输入自定义目录（`session/create`）。
+- **体验**：浅色 / 深色 / 跟随系统三态主题；iOS 刘海与 Home 条安全区适配；手机单栏（列表 ↔ 对话），平板 / 宽屏（≥900px）双栏；PWA manifest 的 `start_url` 指向 `/dsh-mobile/app`，安装后主屏幕图标直接打开移动端界面。
+- **兼容 DSH 0.3.0**：修复 0.3.0 起 webServer 路由默认 `auth: 'required'` 导致的 401：插件两条路由显式 `auth: 'anonymous'` 并继续由自身设备审批/管理令牌门禁保护；代理的 host 认证 cookie 通过 `webserver/entry-url` 事件取得 launch token 换取。
+- **实现位置**：`lib/app/app.html`、`lib/app/app.css`、`lib/app/app.js`（纯原生 ES 模块，无构建步骤）；`lib/index.js` 提供 `/dsh-mobile/app`、`app.css`、`app.js` 静态服务与 UA 分流。
+
+---
+
 ## PWA 安装式 App（技术说明）
 
 - `GET /dsh-mobile/manifest.webmanifest`：Web App Manifest（`display: standalone`，192/512 + maskable 图标）；
-- `GET /dsh-mobile/sw.js`：Service Worker（scope `/`），仅做**离线导航兜底**，不缓存 DSH 前端 bundle（避免登录态 / 哈希资源不一致）；预缓存离线页与图标；
+- `GET /dsh-mobile/sw.js`：Service Worker（scope `/`），预缓存移动端应用壳（`/dsh-mobile/app`、`app.css`、`app.js`）与离线页/图标；不缓存 DSH 桌面 bundle 与会话数据，离线导航时回退到缓存的移动端壳或离线页；
 - `GET /dsh-mobile/offline.html`：断网 / 电脑未开机时的离线页；
 - `GET /dsh-mobile/assets/*`：图标与 iOS 启动图（白名单读取 `lib/assets/`，无路径穿越）；
 - `tapIndex` 注入 manifest、`theme-color`、`apple-mobile-web-app-*`、iOS 启动图与 `viewport-fit=cover`（全屏模式安全区）；
@@ -238,6 +252,7 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 ├── lib/index.js                    # Host 插件本体（静态 cordis 插件，ESM）
 ├── lib/client.js                   # Client 模块（v2.1 起；v2.2 改为侧边栏页面）：桌面/Web 壳内的「手机远程访问」面板
 ├── lib/pwa.js                      # PWA 资源（manifest / Service Worker / 离线页 / <head> 注入 / 安装引导样式）
+├── lib/app/                        # v2.3.0 专属移动端界面（app.html / app.css / app.js，原生 ES 模块）
 ├── lib/assets/                     # PWA 图标与 iOS 启动图（PNG + generate.py 可复现）
 ├── dsh-mobile-access.js            # 动态版源码（code.host 函数体；仍为 v1.0.5 功能）
 ├── tests/                          # E2E 测试（Playwright + 系统 Chrome + 隔离 DSH 实例）

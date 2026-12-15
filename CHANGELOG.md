@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.3.0] - 2026-12-15
+
+全新 **专属移动端界面**（不再把桌面 UI 缩小到手机上）+ DSH 0.3.0 兼容修复：
+
+- **独立移动端 App 页面** `/dsh-mobile/app`：原生 ES 模块实现（`lib/app/app.html / app.css / app.js`，无构建步骤）。
+  - 会话列表：今天 / 昨天 / 7 天内 / 更早分组，标题（`session/projections` 异步获取并本地缓存）、时间、工作目录、运行中标记，「全部 / 运行中」筛选，实时搜索（`session/search`），下拉刷新。
+  - 对话页：`session/follow` WebSocket 流式输出（文本增量、思考过程折叠、工具调用卡片参数/结果、运行中状态），历史分页「加载更早的消息」，Markdown 渲染与代码块复制，过滤系统注入消息。
+  - 发送 / 停止（`session/cancel`）/ 运行中发送自动排队 / 重命名 / 复制会话 ID / 重新连接；新建会话弹层选择最近目录或自定义目录（`session/create`）。
+  - 浅色 / 深色 / 跟随系统主题；iOS 安全区适配；手机单栏、平板（≥900px）双栏。
+  - 错误结束时显示具体原因（如模型未配置 API Key）。
+- **自动分流**：网关对 iPhone / Android 手机根路径 302 到 `/dsh-mobile/app`；`tapIndex` 注入脚本对 iPad / 安卓平板 / 触屏 Mac 同步跳转；`?desktop=1` 或「切换到完整桌面版 ↗」保留桌面版入口。UA 判定加入 iPad。
+- **PWA**：manifest `id`/`start_url` 指向 `/dsh-mobile/app`；Service Worker 升级为 v2 缓存（预缓存移动端壳与离线页，离线导航回退到壳）。
+- **DSH 0.3.0 兼容**：插件路由显式 `auth: 'anonymous'`（自身设备门禁与管理令牌仍生效）；代理 host 认证 cookie 的 launch token 改由 `webserver/entry-url` 事件获取；门禁页待审批提示改为桌面左侧栏「手机远程访问」。
+
 ## [2.2.3] - 2026-11-17
 
 按使用反馈调整移动端设置标签栏：
