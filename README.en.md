@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**Mobile access plugin for DeepSeek Harness · v2.9.0**
+**Mobile access plugin for DeepSeek Harness · v2.10.0**
 
 Let phones and tablets reach the DeepSeek Harness Web GUI over LAN, VPN, **or a Tailscale encrypted tunnel** — and **add it to the home screen as a fullscreen standalone app** (PWA); built-in **PC-side approval gate**, automatic **LAN / VPN / WAN detection**, and **network-mode switching**.
 
@@ -237,6 +237,12 @@ Open 「📱」 → "Remote access · Phone app":
 ## Dedicated mobile app (v2.3+ summary)
 
 Besides the desktop PWA, phones load a purpose-built mobile SPA at `/dsh-mobile/app` (native list / streaming chat / uploads / voice input / model & permission chips / session statistics / settings / plugin manager / design-studio preview). See the Chinese README.md for the full feature list.
+
+**v2.10.0**
+
+- **Queued message list**: while a reply is running, a `排队消息` card above the composer shows the session inbox `next-turn` queue — count, message text, image thumbnails and file name/size. A single item is shown directly; multiple items collapse/expand from the header (expanded by default, hinting that they wait for the current reply to finish). Folding is locked while editing or an action is in flight.
+- **Queue actions**: text-only items can be edited inline (save / cancel, Ctrl+Enter to save, Esc to cancel), removed, or steered into the running turn (`插话发送`, only enabled while running). Items containing images or files are not editable and explain why; subagent sessions follow the desktop mutability rules.
+- **Optimistic updates & failures**: remove/steer apply immediately and edit applies its new text, then projections reconcile. If the item was already consumed (`session/queue-item-not-found`) the matching failure toast is shown and unsaved edit text is returned to the composer. A just-queued message appears as a local `发送中…` row until the real inbox row arrives, with no duplicates; the dock hides when the queue is empty.
 
 **v2.9.0**
 
