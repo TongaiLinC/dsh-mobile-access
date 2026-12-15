@@ -944,3 +944,54 @@ details.set-adv .sg-body { border-top: 1px solid var(--border); }
   .shell[data-view="settings"] .sidebar, .shell[data-view="plugins"] .sidebar { flex-basis: 300px; width: 300px; }
   .fab { left: auto; right: 22px; }
 }
+
+/* ───────── v2.7 会话分类 / 使用次数 / 工作区 / 推理等级与团队协作 ───────── */
+.chiprow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.chiprow::-webkit-scrollbar { height: 0; }
+.chiprow .chip, .chiprow .count { flex-shrink: 0; }
+.grpchip { padding: 0 10px; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+.grpchip .grp-caret { font-size: 10px; opacity: .6; line-height: 1; }
+.sl-n { font-weight: 500; opacity: .75; margin-left: 3px; }
+.s-use { color: var(--text-3); }
+.grp-note { display: flex; align-items: center; gap: 7px; padding: 8px 8px 2px; font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.spin-sm { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface-3); border-top-color: var(--accent); animation: spin .9s linear infinite; display: inline-block; flex-shrink: 0; }
+.wsgroup { margin-bottom: 4px; }
+.ws-head { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 8px; border-radius: 12px; text-align: left; color: var(--text); }
+.ws-head:active { background: var(--surface-2); }
+.ws-ico { width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ws-ico svg { width: 16px; height: 16px; }
+.ws-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ws-name { font-size: 14px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-path { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-run { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; flex-shrink: 0; }
+.ws-run i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ws-n { font-size: 11px; color: var(--text-3); background: var(--surface-3); border-radius: 999px; padding: 1px 7px; flex-shrink: 0; }
+.ws-chev { display: inline-flex; color: var(--text-3); transition: transform .15s; flex-shrink: 0; }
+.ws-chev svg { width: 14px; height: 14px; }
+.wsgroup.collapsed .ws-chev { transform: rotate(-90deg); }
+.wsgroup .session { margin-left: 6px; width: calc(100% - 6px); }
+
+.pchip .peff { flex-shrink: 0; font-size: 11px; font-weight: 650; padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
+.pchip .ptxt { max-width: 104px; }
+@media (min-width: 600px) { .pchip .ptxt { max-width: 260px; } }
+
+.curline { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 12.5px; line-height: 1.45; }
+.cur-k { color: var(--text-3); flex-shrink: 0; }
+.cur-v { color: var(--text); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.mg-head { font-size: 12.5px; font-weight: 650; color: var(--text-2); margin: 8px 2px 2px; }
+.efforts { margin-top: 8px; }
+.effort { height: auto; min-height: 46px; padding: 10px 14px; gap: 10px; }
+.effort .eff-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.effort .eff-name { font-size: 14.5px; font-weight: 600; }
+.effort .eff-desc { font-size: 12px; color: var(--text-3); font-weight: 400; line-height: 1.45; }
+.effort .eff-check { flex-shrink: 0; }
+.teamcard { margin: 12px 0 6px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.teamrow { display: flex; align-items: center; gap: 10px; }
+.team-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.team-ico svg { width: 17px; height: 17px; }
+.team-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.team-title { font-size: 14px; font-weight: 650; color: var(--text); }
+.team-sub { font-size: 12px; color: var(--text-3); }
+.team-desc { margin: 8px 0 0; font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.sh-warn { margin: 10px 2px 4px; padding: 10px 12px; border-radius: 12px; background: rgba(247, 144, 9, .12); color: var(--warn); font-size: 12.5px; line-height: 1.55; }
+.switch:disabled { opacity: .5; }

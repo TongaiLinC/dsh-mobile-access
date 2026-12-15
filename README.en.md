@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**Mobile access plugin for DeepSeek Harness · v2.0**
+**Mobile access plugin for DeepSeek Harness · v2.7.0**
 
 Let phones and tablets reach the DeepSeek Harness Web GUI over LAN, VPN, **or a Tailscale encrypted tunnel** — and **add it to the home screen as a fullscreen standalone app** (PWA); built-in **PC-side approval gate**, automatic **LAN / VPN / WAN detection**, and **network-mode switching**.
 
@@ -233,6 +233,17 @@ Open 「📱」 → "Remote access · Phone app":
 - Install-guidance banner: Android uses the native `beforeinstallprompt` flow, iOS gets a step-by-step "Share → Add to Home Screen" sheet; choosing "Later" suppresses it for 7 days.
 
 ---
+
+## Dedicated mobile app (v2.3+ summary)
+
+Besides the desktop PWA, phones load a purpose-built mobile SPA at `/dsh-mobile/app` (native list / streaming chat / uploads / voice input / model & permission chips / session statistics / settings / plugin manager / design-studio preview). See the Chinese README.md for the full feature list.
+
+**v2.7.0**
+
+- **Auto-refresh session list**: every 4 seconds while on the list, plus immediate refresh when returning from a chat or back to the foreground — running counters and badges update without tapping refresh.
+- **Three grouping modes**: by date (`Today / Yesterday / Last 7 days / Earlier`), by usage (cumulative turns: `Frequent · 5+ turns / Occasional · 1–4 turns / Unused / Not computed`, each row shows `N turns`), or by workspace (PC-style folder groups, collapsible, with running/total counts in the header). The choice is remembered.
+- **Model & reasoning effort**: the model chip opens a sheet where you pick a model first, then its reasoning level (Off / Low / Medium / High / Very high / Max / Default; Off is hidden for DeepSeek account/official routes like on desktop). The chip shows both model and effort; applies via `session/selectModel` from the next message.
+- **Agent team mode**: a toggle at the bottom of the model sheet (`agentTeams/setEnabled`); turning it off for a session that has already run asks for confirmation, and subagent sessions hide the toggle.
 
 ## How it works
 

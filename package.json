@@ -1,7 +1,7 @@
 {
   "name": "dsh-mobile-access",
-  "version": "2.6.0",
-  "description": "DSH 专属移动端 App（会话列表/流式对话/文件上传/语音输入/模型与权限/设置与插件管理/设计台预览）+ 桌面侧边栏「手机远程访问」页：Tailscale 一键远程、设备审批与 PWA 安装",
+  "version": "2.7.0",
+  "description": "DSH 专属移动端 App（会话列表分类与自动刷新/流式对话/文件上传/语音输入/模型与推理等级/团队协作开关/权限/设置与插件管理/设计台预览）+ 桌面侧边栏「手机远程访问」页：Tailscale 一键远程、设备审批与 PWA 安装",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
