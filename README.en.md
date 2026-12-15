@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**Mobile access plugin for DeepSeek Harness · v2.7.0**
+**Mobile access plugin for DeepSeek Harness · v2.8.0**
 
 Let phones and tablets reach the DeepSeek Harness Web GUI over LAN, VPN, **or a Tailscale encrypted tunnel** — and **add it to the home screen as a fullscreen standalone app** (PWA); built-in **PC-side approval gate**, automatic **LAN / VPN / WAN detection**, and **network-mode switching**.
 
@@ -237,6 +237,17 @@ Open 「📱」 → "Remote access · Phone app":
 ## Dedicated mobile app (v2.3+ summary)
 
 Besides the desktop PWA, phones load a purpose-built mobile SPA at `/dsh-mobile/app` (native list / streaming chat / uploads / voice input / model & permission chips / session statistics / settings / plugin manager / design-studio preview). See the Chinese README.md for the full feature list.
+
+**v2.8.0**
+
+- **Whole-turn tool folding**: every finished turn collapses into a single summary row (`Done · Xs`, `Failed`, `Stopped`, with the tool-call count). Expanding it shows all tool calls and results, thinking, and intermediate replies of that turn. While running it shows `Thinking…` / `Calling tools (N called)`; manual expand/collapse state survives re-renders and history loads, and interleaved user messages split turns correctly.
+- **Keyboard-aware composer**: while the mobile keyboard is open the stats strip and shortcut hint are hidden and only the composer stays anchored to the visible bottom; everything restores when the keyboard closes. iPad / landscape layouts are unchanged.
+- **Simplified model sheet**: tapping a model switches immediately (no two-step wizard); reasoning effort is a single row of pill buttons; multilingual model badges render correctly; the agent-team toggle moved into the chat's More menu.
+- **Plugin & official configuration**:
+  - Two live cards at the top of Settings: **OpenCode Go usage** (5-hour / weekly / monthly windows with reset countdowns, monthly allowance, Zen overflow note, current-session spend and model / rate / input·cache·output tokens, refresh plus upgrade / console links) and **Context insights** (sessions, total tokens, turns, estimated cost, cache hit rate, billed sessions — six KPIs, an 8-segment stacked bar and legend, window note, refresh).
+  - Official built-in settings rendered as Chinese cards from the desktop schema: appearance, conversation, model & permissions, voice input, advanced, plus "Official configuration" (web, web-deepseek-api, session log, sub-agent model selection, system prompt / persona, PowerShell sandbox, read-only MCP connector list) and "Plugin settings" (OpenCode patch, Fast mode, Context insights, Timeline, …).
+  - Third-party plugin settings render dynamically (switch / number / text / textarea / select / number list) with translated English option values; saved cards and advanced sections stay open, advanced fields start collapsed.
+  - Better empty-state and error hints for usage / insights cards when usage queries are disabled, the plugin is off, or the request fails.
 
 **v2.7.0**
 
