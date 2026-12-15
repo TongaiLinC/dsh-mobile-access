@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-access",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "DSH 专属移动端 App（会话列表/流式对话/新建会话）+ 桌面侧边栏「手机远程访问」页：Tailscale 一键远程、设备审批与 PWA 安装",
   "type": "module",
   "main": "lib/index.js",

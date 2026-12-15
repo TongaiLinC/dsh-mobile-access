@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**DeepSeek Harness 移动端访问插件 · v2.2.3**
+**DeepSeek Harness 移动端访问插件 · v2.4.0**
 
 让手机 / 平板通过局域网、VPN **或 Tailscale 加密隧道**访问 DeepSeek Harness Web GUI，并可**添加到主屏幕当作独立 App 全屏使用**（PWA），桌面端 App 内还内置了**左侧栏「手机远程访问」面板（在「插件」下方）与设置页入口**；内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
 
@@ -229,6 +229,12 @@ E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开
 - **体验**：浅色 / 深色 / 跟随系统三态主题；iOS 刘海与 Home 条安全区适配；手机单栏（列表 ↔ 对话），平板 / 宽屏（≥900px）双栏；PWA manifest 的 `start_url` 指向 `/dsh-mobile/app`，安装后主屏幕图标直接打开移动端界面。
 - **兼容 DSH 0.3.0**：修复 0.3.0 起 webServer 路由默认 `auth: 'required'` 导致的 401：插件两条路由显式 `auth: 'anonymous'` 并继续由自身设备审批/管理令牌门禁保护；代理的 host 认证 cookie 通过 `webserver/entry-url` 事件取得 launch token 换取。
 - **实现位置**：`lib/app/app.html`、`lib/app/app.css`、`lib/app/app.js`（纯原生 ES 模块，无构建步骤）；`lib/index.js` 提供 `/dsh-mobile/app`、`app.css`、`app.js` 静态服务与 UA 分流。
+- **v2.4.0 新增对话能力**：
+  - **上传附件 / 图片**：输入框左侧回形针按钮，选择任意文件或图片（可多选）；上传走 DSH 原生 `POST /api/session/uploadFileBinary`，输入框上方显示附件条（缩略图 / 文件名 / 大小 / 状态 / 移除），发送时以 receipt 随 `session/prompt` 提交。
+  - **语音输入**：点击麦克风开始录音（计时、可取消 / 完成），结束后转 16kHz 单声道 PCM16 WAV 调 `speech/transcribe`（需电脑端装有语音输入插件 / 已登录）转写为文本填入输入框，确认后作为普通消息发送。
+  - **模型选择**：参数条「模型」chip 打开底部面板，列出 `models/catalog` 模型及推理强度（如低 / 中 / 高），通过 `session/selectModel` 切换。
+  - **文件权限**：参数条「权限」chip 打开面板，列出 `permissionPresets/catalog`（只读模式 / 工作区可写 / 完全权限及说明），通过 `permissionPresets/set` 切换。
+  - **对话参数与统计**：输入框上方三个 chip（模型 · 权限 · 上下文百分比），下方统计条（轮次 · 步骤 · 速度 · 总 tokens · 缓存命中）；点击统计条打开「会话信息与统计」抽屉：环境、上下文占用条与系统/工具/消息图例、按轮次增量柱状图、统计网格、子智能体列表。
 
 ---
 
