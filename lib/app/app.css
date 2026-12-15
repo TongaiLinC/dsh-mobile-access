@@ -312,6 +312,19 @@ html { --app-top: 0px; }
 .reason > summary svg { width: 15px; height: 15px; color: var(--text-3); flex-shrink: 0; }
 .reason .reason-body { padding: 2px 14px 12px; border-top: 1px dashed var(--border); }
 .reason .md { font-size: 13.5px; line-height: 1.68; color: var(--text-2); }
+/* 思考翻译（cot-translation 插件） */
+.cot-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; line-height: 1.45; color: var(--text-3); }
+.cot-foot[hidden] { display: none; }
+.cot-msg { flex: 1; min-width: 0; }
+.cot-msg.err { color: var(--err); }
+.cot-spin { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: cotspin .8s linear infinite; }
+@keyframes cotspin { to { transform: rotate(360deg); } }
+.cot-btn { flex-shrink: 0; margin-left: auto; min-height: 28px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent-ink); font-size: 12px; font-weight: 600; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cot-btn:active { transform: scale(.97); }
+.cot-note { margin: 0; padding: 8px 14px 0; font-size: 12px; line-height: 1.6; color: var(--text-3); }
+.cot-note:last-child { padding-bottom: 12px; }
+.cot-note.err { color: var(--err); }
+@media (prefers-reduced-motion: reduce) { .cot-spin { animation: none; } }
 
 /* 工具调用 */
 .tool { margin: 0 0 12px; border-radius: 13px; background: var(--tool-bg); border: 1px solid var(--border); overflow: hidden; }

@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**Mobile access plugin for DeepSeek Harness · v2.8.0**
+**Mobile access plugin for DeepSeek Harness · v2.9.0**
 
 Let phones and tablets reach the DeepSeek Harness Web GUI over LAN, VPN, **or a Tailscale encrypted tunnel** — and **add it to the home screen as a fullscreen standalone app** (PWA); built-in **PC-side approval gate**, automatic **LAN / VPN / WAN detection**, and **network-mode switching**.
 
@@ -237,6 +237,13 @@ Open 「📱」 → "Remote access · Phone app":
 ## Dedicated mobile app (v2.3+ summary)
 
 Besides the desktop PWA, phones load a purpose-built mobile SPA at `/dsh-mobile/app` (native list / streaming chat / uploads / voice input / model & permission chips / session statistics / settings / plugin manager / design-studio preview). See the Chinese README.md for the full feature list.
+
+**v2.9.0**
+
+- **Reasoning translation** (for the official experimental CoT translation plugin): thinking blocks are rendered by the mobile app itself and translated paragraph by paragraph through the desktop's `cotTranslation/limits` / `cotTranslation/translate` RPCs; collapsed blocks are never translated until expanded, and translations are cached per service + target language + source text.
+- **View original**: every translated block has a `查看原文 / 查看译文` toggle that switches locally without extra requests; live streaming blocks are translated incrementally, waiting for a paragraph to finish before sending it.
+- **Graceful failure**: when the translation service fails the original text stays visible with a retry button; unavailable services show a clear hint.
+- **Settings card**: a `思考翻译` card in Settings → Plugin settings (translation service select with localized options and availability notes, target language input validated as `auto` or a language code); saving calls `settings/update` and refreshes the available services.
 
 **v2.8.0**
 
