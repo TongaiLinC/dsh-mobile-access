@@ -62,8 +62,8 @@ For security, the DeepSeek Harness web server binds `127.0.0.1` only, and `--hos
 # local directory install (development)
 dsh plugin --profile web add dsh-mobile-access
 
-# or install from GitHub (pinned to release v2.0.0)
-dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v2.0.0
+# or install from GitHub (pinned to release v2.11.0)
+dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v2.11.0
 ```
 
 > **Desktop build (DeepSeek Harness Desktop)**: the profile is named `desktop`; **restart the desktop app** after installing:

@@ -63,7 +63,7 @@ DeepSeek Harness 的 Web 服务器出于安全设计只绑定 `127.0.0.1`，且�
 dsh plugin --profile web add dsh-mobile-access
 
 # 或从 GitHub 安装（锁定发布版本）
-dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v2.0.0
+dsh plugin --profile web add dsh-mobile-access@github:TongaiLinC/dsh-mobile-access#v2.11.0
 ```
 
 > **桌面版（DeepSeek Harness Desktop）**：profile 名为 `desktop`，安装后**重启桌面端**生效：
