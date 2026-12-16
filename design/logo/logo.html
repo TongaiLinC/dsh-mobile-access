@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="dsh-design" content="web 1280x900">
+<title>品牌标识 · DSH 移动端</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  :root{
+    --brand-deep:#04102A; --brand-mid:#0A2768; --brand-royal:#1650C7; --brand-azure:#2E7BFF;
+    --brand-moon:#F2F9FF; --brand-cream:#FFE8A5;
+    --ink:#0c1626; --ink-2:#2e3f5b; --muted:#55647e; --line:#dfe6f1; --canvas:#edf1f8;
+    --radius:26px;
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--canvas); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  .board{max-width:1160px; margin:0 auto; padding:40px 32px 56px}
+  /* ---------- masthead ---------- */
+  .masthead{display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px}
+  .mh-brand{display:flex; align-items:center; gap:14px; min-width:0}
+  .mh-mark{width:44px; height:44px; border-radius:12px; box-shadow:0 6px 18px rgba(9,30,78,.28); flex-shrink:0}
+  .eyebrow{margin:0; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--muted); text-transform:uppercase}
+  .mh-title{margin:1px 0 0; font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.3}
+  .mh-title span{font-weight:500; color:var(--muted); font-size:14px; letter-spacing:0; margin-left:8px}
+  .chip{display:inline-flex; align-items:center; gap:8px; flex-shrink:0; white-space:nowrap; font-size:12px; font-weight:650; color:#0c2f6e; background:#e2ecff; border:1px solid #c4d8ff; border-radius:999px; padding:7px 14px}
+  .chip i{width:6px; height:6px; border-radius:50%; background:var(--brand-royal); display:inline-block}
+  /* ---------- hero ---------- */
+  .hero{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:22px; align-items:stretch; margin-bottom:30px}
+  .stage{
+    position:relative; overflow:hidden; border-radius:32px; padding:36px 24px 26px;
+    background:radial-gradient(120% 90% at 78% 0%, #1a56d6 0%, #0d3287 38%, #071b4d 68%, #04102a 100%);
+    color:#eaf3ff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; min-height:430px;
+  }
+  .stage::before,.stage::after{content:""; position:absolute; border-radius:50%; border:1px solid rgba(164,208,255,.16); pointer-events:none}
+  .stage::before{width:560px; height:560px; left:-190px; bottom:-330px}
+  .stage::after{width:700px; height:700px; right:-260px; top:-380px; border-color:rgba(164,208,255,.12)}
+  .stage-icon{width:308px; height:308px; border-radius:23%; box-shadow:0 34px 70px rgba(0,6,26,.55), 0 0 0 1px rgba(255,255,255,.14); position:relative; z-index:1}
+  .stage-tags{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; position:relative; z-index:1}
+  .stage-tags span{font-size:12px; font-weight:600; letter-spacing:.02em; color:#d7e7ff; background:rgba(10,28,72,.55); border:1px solid rgba(150,198,255,.28); border-radius:999px; padding:6px 12px; backdrop-filter:blur(6px)}
+  .hero-copy{background:#fff; border:1px solid var(--line); border-radius:32px; padding:34px 34px 30px; display:flex; flex-direction:column; justify-content:center}
+  .kicker{margin:0 0 12px; font-size:11px; font-weight:700; letter-spacing:.17em; color:var(--brand-royal); text-transform:uppercase}
+  .hero-copy h1{margin:0 0 16px; font-size:34px; line-height:1.28; letter-spacing:-.02em; font-weight:750; color:var(--ink)}
+  .hero-copy h1 em{font-style:normal; color:var(--brand-royal)}
+  .lead{margin:0 0 22px; font-size:14.5px; line-height:1.75; color:var(--ink-2); text-wrap:pretty}
+  .concept{display:grid; gap:0; margin:0; border-top:1px solid var(--line)}
+  .concept div{display:grid; grid-template-columns:92px minmax(0,1fr); gap:12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .concept dt{font-size:12px; font-weight:700; color:var(--brand-royal); letter-spacing:.02em; white-space:nowrap}
+  .concept dd{margin:0; font-size:13px; line-height:1.6; color:var(--ink-2)}
+  .concept dd b{color:var(--ink); font-weight:650}
+  /* ---------- section heads ---------- */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:32px 4px 14px}
+  .sec-head h2{margin:0; font-size:18px; font-weight:700; letter-spacing:-.01em}
+  .sec-head span{font-size:11px; font-weight:650; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; white-space:nowrap}
+  /* ---------- sizes on surfaces ---------- */
+  .surfaces{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .surface{border-radius:var(--radius); padding:24px 26px 22px; position:relative; overflow:hidden}
+  .surface.light{background:#fff; border:1px solid var(--line)}
+  .surface.dark{background:radial-gradient(130% 120% at 85% 0%, #163a86 0%, #0b1d42 46%, #080f22 100%); border:1px solid #1d3158; color:#e6efff}
+  .surf-label{display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; letter-spacing:.13em; margin-bottom:22px}
+  .surface.light .surf-label{color:var(--muted)}
+  .surface.dark .surf-label{color:#9fbbe8}
+  .sizerow{display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap}
+  .sz{display:flex; flex-direction:column; align-items:center; gap:10px}
+  .sz img{border-radius:23%; box-shadow:0 10px 24px rgba(7,22,60,.22); flex-shrink:0}
+  .surface.dark .sz img{box-shadow:0 10px 24px rgba(0,3,14,.55), 0 0 0 1px rgba(255,255,255,.08)}
+  .sz span{font-size:11px; font-weight:650; letter-spacing:.04em; color:var(--muted); font-variant-numeric:tabular-nums}
+  .surface.dark .sz span{color:#9fbbe8}
+  /* ---------- maskable + favicon ---------- */
+  .duo{display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-top:18px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px 24px}
+  .card.top{display:flex; flex-direction:column}
+  .card h3{margin:0 0 4px; font-size:15px; font-weight:700; letter-spacing:-.005em}
+  .card .desc{margin:0 0 18px; font-size:12.5px; color:var(--muted); line-height:1.65}
+  .mask-row{display:flex; align-items:center; gap:26px; flex-wrap:wrap; margin-top:auto}
+  .mask-main{position:relative; width:206px; height:206px; flex-shrink:0}
+  .mask-main img{width:206px; height:206px; border-radius:22px; box-shadow:0 12px 28px rgba(8,24,62,.2)}
+  .safe-circle{position:absolute; left:50%; top:50%; width:80%; height:80%; transform:translate(-50%,-50%); border-radius:50%; border:1.5px dashed #d97706; pointer-events:none}
+  .safe-circle::after{content:"80% 安全圆"; position:absolute; left:50%; bottom:-26px; transform:translateX(-50%); font-size:11px; font-weight:650; color:#9a5b07; white-space:nowrap}
+  .mask-side{display:flex; gap:18px; flex-wrap:wrap}
+  .crop{display:flex; flex-direction:column; align-items:center; gap:10px}
+  .crop img{width:112px; height:112px; box-shadow:0 10px 22px rgba(8,24,62,.2)}
+  .crop img.round{border-radius:50%}
+  .crop img.sq{border-radius:24%}
+  .crop span{font-size:11px; font-weight:600; color:var(--muted)}
+  .fav-stage{display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:6px}
+  .browser{background:#f4f7fc; border:1px solid #dbe4f1; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:0; box-shadow:0 10px 24px rgba(8,24,62,.10)}
+  .tab{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #dbe4f1; border-radius:10px 10px 0 0; padding:9px 10px; min-width:186px; max-width:186px; font-size:12.5px; font-weight:650; color:#1b2c47}
+  .tab img{width:16px; height:16px; border-radius:4px; flex-shrink:0}
+  .tab span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tab i{margin-left:auto; font-style:normal; color:#8b9ab2; font-weight:400}
+  .urlbar{background:#fff; border:1px solid #dbe4f1; border-top:0; border-radius:0 0 10px 10px; padding:8px 10px; min-width:186px; max-width:186px; display:flex; align-items:center; gap:6px; font-size:11px; color:#7a8aa3; font-weight:500}
+  .urlbar b{width:11px; height:11px; border:1.5px solid #9fb0c6; border-radius:50%; display:inline-block; flex-shrink:0}
+  .fav-big{width:116px; height:116px; border-radius:22%; box-shadow:0 12px 28px rgba(9,28,70,.24); flex-shrink:0}
+  .fav-note{display:flex; flex-direction:column; gap:3px; font-size:11.5px; color:var(--muted); line-height:1.55}
+  .fav-note b{color:var(--ink); font-size:12.5px; font-weight:650}
+  /* ---------- lockup ---------- */
+  .locks{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .lock{border-radius:var(--radius); padding:28px 30px; display:flex; align-items:center; gap:18px; min-width:0}
+  .lock.light{background:#fff; border:1px solid var(--line)}
+  .lock.dark{background:linear-gradient(135deg,#04102a 0%, #0a2768 58%, #1650c7 100%); border:1px solid #1d3158; color:#f4f9ff}
+  .lock img{width:76px; height:76px; border-radius:22%; box-shadow:0 12px 26px rgba(8,24,62,.28); flex-shrink:0}
+  .lock.dark img{box-shadow:0 12px 26px rgba(0,4,16,.55), 0 0 0 1px rgba(255,255,255,.12)}
+  .lock-name{font-size:29px; font-weight:750; letter-spacing:-.01em; line-height:1.2; white-space:nowrap}
+  .lock-sub{margin-top:6px; font-size:10.5px; font-weight:700; letter-spacing:.24em; color:var(--muted); white-space:nowrap}
+  .lock.dark .lock-sub{color:#a9c7f5}
+  /* ---------- splash + palette ---------- */
+  .closing{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:18px; margin-top:30px; align-items:stretch}
+  .launch{display:flex; align-items:center; gap:26px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; min-width:0}
+  .phone{flex-shrink:0; padding:7px; background:#0b162c; border-radius:32px; box-shadow:0 22px 40px rgba(5,16,40,.34); line-height:0}
+  .phone img{width:146px; height:auto; border-radius:25px}
+  .launch-copy h3{margin:0 0 8px; font-size:18px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
+  .launch-copy p{margin:0 0 12px; font-size:13px; line-height:1.7; color:var(--ink-2)}
+  .launch-copy ul{margin:0; padding:0; list-style:none; display:grid; gap:6px}
+  .launch-copy li{position:relative; padding-left:15px; font-size:12px; color:var(--muted); line-height:1.55}
+  .launch-copy li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--brand-royal)}
+  .colors{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; display:flex; flex-direction:column}
+  .colors h3{margin:0 0 14px; font-size:15px; font-weight:700}
+  .swatches{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .sw{display:flex; flex-direction:column; gap:6px; min-width:0}
+  .sw i{display:block; height:44px; border-radius:12px; border:1px solid rgba(12,22,38,.10); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .sw b{font-size:11.5px; font-weight:650; color:var(--ink); line-height:1.3}
+  .sw code{font-family:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,monospace; font-size:10.5px; color:var(--muted); letter-spacing:.02em}
+  .colors .foot{margin:auto 0 0; padding-top:16px; font-size:11.5px; line-height:1.65; color:var(--muted)}
+  /* ---------- colophon ---------- */
+  .colophon{margin-top:22px; padding-top:18px; border-top:1px solid var(--line); display:grid; gap:6px}
+  .colophon p{margin:0; font-size:11.5px; line-height:1.75; color:var(--muted)}
+  .colophon strong{color:var(--ink-2); font-weight:650}
+  .colophon code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace; font-size:11px; color:var(--ink-2)}
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    .hero{grid-template-columns:1fr}
+    .stage{min-height:380px; padding:30px 20px 22px}
+    .surfaces,.duo,.locks,.closing{grid-template-columns:1fr}
+    .mh-title span{display:none}
+  }
+  @media (max-width: 560px){
+    .board{padding:24px 16px 44px}
+    .masthead{flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:20px}
+    .hero-copy{padding:26px 22px 24px}
+    .hero-copy h1{font-size:27px}
+    .surface,.card,.lock,.launch,.colors{padding-left:20px; padding-right:20px}
+    .stage{padding-left:16px; padding-right:16px}
+    .stage-icon{width:236px; height:236px}
+    .launch{flex-direction:column; align-items:flex-start}
+    .lock-name{font-size:24px}
+    .concept div{grid-template-columns:84px minmax(0,1fr)}
+    .sec-head{flex-direction:column; gap:2px}
+    .sec-head span{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="masthead">
+    <div class="mh-brand">
+      <img class="mh-mark" src="icon-192.png" alt="DSH 移动端新图标">
+      <div>
+        <p class="eyebrow">DSH 移动端 · 品牌标识提案</p>
+        <p class="mh-title">月轮海窗<span>Whale-girl App Icon · v3</span></p>
+      </div>
+    </div>
+    <span class="chip"><i></i>CC BY-NC-SA 4.0 · 署名 · 非商用</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="设计概念">
+      <div class="stage">
+        <img class="stage-icon" src="icon-512.png" width="308" height="308" alt="新主图标：深蓝海夜中的月白圆窗里站着微笑的鲸鱼娘，右上为信号弧，左上是奶油色星芒">
+        <div class="stage-tags"><span>icon-512.png</span><span>月轮 · 信号 · 鲸鱼娘</span><span>OS 负责圆角裁切</span></div>
+      </div>
+      <div class="hero-copy">
+        <p class="kicker">Concept · 设计概念</p>
+        <h1>深海夜航里，<br>一扇月白舷窗探出<em>鲸鱼娘</em>。</h1>
+        <p class="lead">把原来的「手机 &gt;_ + 信号弧」升级成有角色记忆点的 PWA 图标：深海底色承接旧版蓝调与远程连接的意象，浅色月窗托起鲸鱼娘的蓝发与女仆装，小尺寸下依然一眼是她的脸。</p>
+        <dl class="concept">
+          <div><dt>01 · 海窗</dt><dd><b>深蓝渐变 + 声呐涟漪</b>做底，月白圆窗像舷窗也像满月，把角色从深色里托出来。</dd></div>
+          <div><dt>02 · 信号</dt><dd>右上角保留 <b>三弧信号</b>，延续旧版「手机远程唤醒电脑」的直觉；左上两颗<b>奶油星芒</b>是唯一的暖色点缀。</dd></div>
+          <div><dt>03 · 小尺寸</dt><dd>App 图标直接缩放仍可读；<b>favicon 另绘简化白鲸</b>，16–32px 也不糊成一团。</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="sec-head"><h2>多尺寸与表面</h2><span>Icon sizes · light / dark</span></div>
+    <section class="surfaces" aria-label="不同尺寸在浅色和深色表面的效果">
+      <div class="surface light">
+        <div class="surf-label"><span>浅色主屏 · LIGHT</span><span>ROUNDED 23%</span></div>
+        <div class="sizerow">
+          <div class="sz"><img src="icon-512.png" width="128" height="128" alt="128 像素图标"><span>128</span></div>
+          <div class="sz"><img src="icon-512.png" width="96" height="96" alt="96 像素图标"><span>96</span></div>
+          <div class="sz"><img src="icon-512.png" width="64" height="64" alt="64 像素图标"><span>64</span></div>
+          <div class="sz"><img src="icon-512.png" width="48" height="48" alt="48 像素图标"><span>48</span></div>
+          <div class="sz"><img src="icon-512.png" width="32" height="32" alt="32 像素图标"><span>32</span></div>
+        </div>
+      </div>
+      <div class="surface dark">
+        <div class="surf-label"><span>深色主屏 · DARK</span><span>ROUNDED 23%</span></div>
+        <div class="sizerow">
+          <div class="sz"><img src="icon-512.png" width="128" height="128" alt="深色底上的 128 像素图标"><span>128</span></div>
+          <div class="sz"><img src="icon-512.png" width="96" height="96" alt="深色底上的 96 像素图标"><span>96</span></div>
+          <div class="sz"><img src="icon-512.png" width="64" height="64" alt="深色底上的 64 像素图标"><span>64</span></div>
+          <div class="sz"><img src="icon-512.png" width="48" height="48" alt="深色底上的 48 像素图标"><span>48</span></div>
+          <div class="sz"><img src="icon-512.png" width="32" height="32" alt="深色底上的 32 像素图标"><span>32</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="duo">
+      <div class="card top">
+        <h3>Maskable · 自适应图标</h3>
+        <p class="desc">Android 会把 maskable 图标裁成圆形、水滴或圆角方形。主体整体缩到 0.74 倍，全部落在中心 80% 安全圆以内，背景铺满整个方块。</p>
+        <div class="mask-row">
+          <div class="mask-main">
+            <img src="icon-maskable-512.png" width="206" height="206" alt="maskable 图标与 80% 安全圆示意">
+            <span class="safe-circle" aria-hidden="true"></span>
+          </div>
+          <div class="mask-side">
+            <div class="crop"><img class="round" src="icon-maskable-512.png" width="112" height="112" alt="圆形遮罩下的 maskable 图标"><span>圆形遮罩</span></div>
+            <div class="crop"><img class="sq" src="icon-maskable-512.png" width="112" height="112" alt="圆角方形下的 maskable 图标"><span>圆角方形</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Favicon · 简化白鲸</h3>
+        <p class="desc">细节在 16–32px 会丢失，所以另绘了白鲸剪影 + 奶油星芒：深蓝圆角方块、透明白色描边与眼睛，浏览器标签页上也认得出是那只鲸。</p>
+        <div class="fav-stage">
+          <div class="browser" aria-hidden="true">
+            <div class="tab"><img src="favicon-32.png" width="16" height="16" alt=""><span>DSH 移动端</span><i>×</i></div>
+            <div class="urlbar"><b></b>/dsh-mobile/app</div>
+          </div>
+          <img class="fav-big" src="favicon-256.png" width="116" height="116" alt="放大后的 favicon：深蓝圆角方块上的白色小鲸鱼，头顶有奶油色星芒">
+          <div class="fav-note"><b>favicon-32.png</b><span>透明圆角 · 2.2 KB</span><span>16 / 32 / 48 均可用</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>品牌组合</h2><span>Lockup · light / dark</span></div>
+    <section class="locks" aria-label="横向品牌组合">
+      <div class="lock light">
+        <img src="icon-192.png" width="76" height="76" alt="图标标记">
+        <div><div class="lock-name">DSH 移动端</div><div class="lock-sub">DEEPSEEK HARNESS · MOBILE</div></div>
+      </div>
+      <div class="lock dark">
+        <img src="icon-192.png" width="76" height="76" alt="深色底上的图标标记">
+        <div><div class="lock-name">DSH 移动端</div><div class="lock-sub">DEEPSEEK HARNESS · MOBILE</div></div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="启动图与色板">
+      <div class="launch">
+        <div class="phone"><img src="splash-1170x2532.png" width="146" height="316" alt="iOS 启动图预览：深蓝渐变上居中放着新图标，下方是 DSH 移动端字标"></div>
+        <div class="launch-copy">
+          <p class="kicker">Launch screen · 启动图</p>
+          <h3>开屏那几秒，也像一次出海。</h3>
+          <p>从图标延伸出的暗夜海面：同心声呐环以徽标为圆心向外散开，星点稀疏地落在四周；新图标做成圆角块，下面配中英字标「DSH 移动端 · DEEPSEEK HARNESS · MOBILE」。</p>
+          <ul>
+            <li>6 种 iOS 尺寸，全部由 generate.py 一次生成</li>
+            <li>圆角块 + 柔光 + 投影，和桌面图标观感一致</li>
+            <li>应用内 boot 欢迎页继续使用 icon-192 自动更新</li>
+          </ul>
+        </div>
+      </div>
+      <div class="colors">
+        <h3>色板 · 海的五个层次</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#04102A"></i><b>深海夜</b><code>#04102A</code></div>
+          <div class="sw"><i style="background:#0A2768"></i><b>群青</b><code>#0A2768</code></div>
+          <div class="sw"><i style="background:#1650C7"></i><b>皇家蓝</b><code>#1650C7</code></div>
+          <div class="sw"><i style="background:#2E7BFF"></i><b>晴空蓝</b><code>#2E7BFF</code></div>
+          <div class="sw"><i style="background:#EFF7FF"></i><b>月白</b><code>#EFF7FF</code></div>
+          <div class="sw"><i style="background:#FFE8A5"></i><b>星芒</b><code>#FFE8A5</code></div>
+        </div>
+        <p class="foot">深海四色沿用旧标识的蓝调并压暗了上半部，让月窗与角色成为唯一焦点；星芒是整套标识里唯一的暖色，只出现在图标左上与 favicon 的白鲸头顶。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p><strong>素材署名</strong>　角色形象来源：上善无形（原创 OC「溟月」）；DeepSeek 元素二创：ZipZipPipe（GPT Image 2）；improved-1 修复：QYQCAMIAO；素材仓库：<code>fornarwhal/deepseek-whale-girl-icon</code>。</p>
+    <p><strong>授权</strong>　鲸鱼娘形象及由此合成的图标、启动图、favicon 按 <strong>CC BY-NC-SA 4.0</strong> 许可（署名 · 非商业性使用 · 相同方式共享）；详见 <code>NOTICE.md</code> 与 <code>LICENSE-CC-BY-NC-SA-4.0.txt</code>。本项目代码仍按 MIT 发布。</p>
+    <p><strong>落地位置</strong>　<code>lib/assets/</code>（icon-192 / icon-512 / icon-maskable-* / apple-touch-icon-180 / favicon-32 / splash-×6 / preview.png）；<code>generate.py</code> 可复现全部 PNG。本页为设计展示板，图片为本地副本。</p>
+  </footer>
+</div>
+</body>
+</html>

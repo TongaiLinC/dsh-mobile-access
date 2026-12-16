@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**Mobile access plugin for DeepSeek Harness · v2.10.0**
+**Mobile access plugin for DeepSeek Harness · v2.11.0**
 
 Let phones and tablets reach the DeepSeek Harness Web GUI over LAN, VPN, **or a Tailscale encrypted tunnel** — and **add it to the home screen as a fullscreen standalone app** (PWA); built-in **PC-side approval gate**, automatic **LAN / VPN / WAN detection**, and **network-mode switching**.
 
@@ -171,7 +171,7 @@ dsh-mobile-access/                  # this repo IS an installable DSH plugin pac
 ├── cordis.patch.yml                # composition patch: inserts the plugin row into the profile
 ├── lib/index.js                    # Host plugin body (static cordis plugin, ESM)
 ├── lib/pwa.js                      # PWA assets (manifest / Service Worker / offline page / <head> injection / install-guidance styles)
-├── lib/assets/                     # PWA icons and iOS splash screens (PNG + reproducible generate.py)
+├── lib/assets/                     # PWA icons and iOS splash screens ("Moonlit Porthole" whale-girl brand v3; PNG + reproducible generate.py + NOTICE attribution/license)
 ├── dsh-mobile-access.js            # dynamic source (code.host function body; still v1.0.5 features)
 ├── tests/                          # E2E tests (Playwright + system Chrome + isolated DSH instance)
 ├── README.md / README.en.md        # bilingual readmes
@@ -237,6 +237,12 @@ Open 「📱」 → "Remote access · Phone app":
 ## Dedicated mobile app (v2.3+ summary)
 
 Besides the desktop PWA, phones load a purpose-built mobile SPA at `/dsh-mobile/app` (native list / streaming chat / uploads / voice input / model & permission chips / session statistics / settings / plugin manager / design-studio preview). See the Chinese README.md for the full feature list.
+
+**v2.11.0**
+
+- **New brand identity "Moonlit Porthole" (whale-girl PWA icons & splash screens)**: a deep-sea blue gradient with a moon-white porthole framing the whale girl, keeping the three signal arcs top-right and two cream sparkles top-left. `lib/assets/generate.py` was rewritten as a 3× supersampled generator that produces 6 icons, 6 iOS splash screens and a preview sheet; `--check` validates sizes, modes and attribution files. The in-app boot, header and welcome screens pick up the new `icon-192.png` automatically.
+- **Small sizes & adaptive masking**: maskable icons shrink the emblem to 0.74× inside the 80% safe circle; favicons for 16–32px use a transparent rounded blue tile with a simplified white whale silhouette; app icons share a 23% corner radius.
+- **Brand board & licensing**: new `design/logo/logo.html` board (concept, light/dark sizes, mask previews, browser-tab favicon mock, lockups, phone splash mockup and palette). The character artwork comes from `fornarwhal/deepseek-whale-girl-icon`; the artwork and adapted icons/splash screens are released under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike), see `lib/assets/NOTICE-whale-girl.md`. Code remains MIT.
 
 **v2.10.0**
 

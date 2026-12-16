@@ -1,0 +1,178 @@
+/* ==========================================================================
+   DSH 移动端 · 设计变量（原型）
+   基底来自 lib/app/app.css 的冷灰蓝画布 + DSH 品牌蓝；重新校核了文字对比度、
+   收紧了圆角/字重层级，并补齐了一套深色主题。
+   品牌气质：安静、克制、可信赖的随身工作台 —— 蓝色只给主操作与当前焦点。
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* 画布与表面 */
+  --color-bg: #f1f4fa;
+  --color-bg-2: #e8edf6;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f7fb;
+  --color-surface-3: #e9eef6;
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
+
+  /* 文字 */
+  --color-text: #0c1626;
+  --color-text-2: #2e3f5b;
+  --color-muted: #55647e;
+  --color-placeholder: #5d6c85;
+  --color-faint: #8f9db5;
+
+  /* 线条与描边 */
+  --color-line: #e2e8f2;
+  --color-line-strong: #d2dae8;
+  --color-border: rgba(15, 23, 42, 0.08);
+
+  /* 强调色（唯一主色） */
+  --color-primary: #2563eb;
+  --color-primary-ink: #ffffff;
+  --color-primary-bright: #5b8cff;
+  --color-primary-soft: #e8f0ff;
+  --color-primary-tint: #f4f8ff;
+  --color-primary-hover-soft: #dbe8ff;
+  --color-primary-line: rgba(37, 99, 235, 0.4);
+  --color-primary-line-soft: rgba(37, 99, 235, 0.24);
+  --color-primary-line-strong: rgba(37, 99, 235, 0.34);
+  --color-primary-track: rgba(37, 99, 235, 0.22);
+  --color-accent-ink: #1d4ed8;
+
+  /* 语义色 */
+  --color-success: #067a57;
+  --color-success-soft: #e5f6ee;
+  --color-success-bright: #12b76a;
+  --color-warning: #96580a;
+  --color-warning-soft: #fef3e2;
+  --color-danger: #c22536;
+  --color-danger-soft: #fdecee;
+  --color-danger-bright: #ef4444;
+
+  /* 渐变、遮罩与特殊表面 */
+  --color-screen-glow: rgba(91, 140, 255, 0.12);
+  --color-running-line: rgba(37, 99, 235, 0.24);
+  --gradient-running: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+  --gradient-brand: linear-gradient(150deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+  --gradient-bubble: linear-gradient(150deg, #2563eb 0%, #1e55dd 100%);
+  --color-scrim: rgba(7, 13, 25, 0.46);
+  --color-hover-glass: rgba(255, 255, 255, 0.6);
+  --color-switch-knob: #ffffff;
+  --color-mask: #000000;
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* 字号阶梯：12 / 13 / 15 / 16 / 17 / 20 / 34（11 仅用于代码类脚注） */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-3xl: 34px;
+
+  /* 间距（4 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 圆角 */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 999px;
+
+  /* 阴影：只用带一点蓝的冷色，避免脏灰 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 6px 18px -10px rgba(15, 23, 42, 0.16);
+  --shadow-md: 0 14px 34px -14px rgba(15, 23, 42, 0.22);
+  --shadow-composer: 0 14px 36px -14px rgba(15, 23, 42, 0.24), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-primary: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+  --shadow-tabbar: 0 14px 34px -14px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+  --shadow-brand: 0 6px 14px -6px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-led: 0 0 0 3px rgba(18, 183, 106, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  --shadow-running: 0 10px 24px -16px rgba(37, 99, 235, 0.5), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-avatar-run: 0 7px 14px -6px rgba(37, 99, 235, 0.55);
+  --shadow-bubble: 0 10px 20px -12px rgba(37, 99, 235, 0.55);
+  --shadow-stop: 0 8px 16px -8px rgba(12, 22, 38, 0.5);
+  --shadow-sheet: 0 -18px 50px -18px rgba(7, 13, 25, 0.45);
+  --shadow-selected: 0 5px 10px -5px rgba(37, 99, 235, 0.5);
+  --shadow-knob: 0 2px 5px rgba(15, 23, 42, 0.22), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+
+  /* 动效 */
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-sheet: 380ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+}
+
+/* 深色主题：同一套语义，画布换成夜蓝，蓝色提亮但不刺眼 */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #070d19;
+  --color-bg-2: #0b1424;
+  --color-surface: #101b2e;
+  --color-surface-2: #15223a;
+  --color-surface-3: #1c2b46;
+  --color-surface-glass: rgba(16, 27, 46, 0.82);
+
+  --color-text: #eef3fc;
+  --color-text-2: #c5d1e5;
+  --color-muted: #93a4c0;
+  --color-placeholder: #8596b3;
+  --color-faint: #64748f;
+
+  --color-line: #1e2d47;
+  --color-line-strong: #2a3b59;
+  --color-border: rgba(148, 178, 230, 0.13);
+
+  --color-primary: #2563eb;
+  --color-primary-ink: #ffffff;
+  --color-primary-bright: #6ea0ff;
+  --color-primary-soft: rgba(91, 140, 255, 0.17);
+  --color-primary-tint: rgba(91, 140, 255, 0.08);
+  --color-primary-hover-soft: rgba(91, 140, 255, 0.26);
+  --color-primary-line: rgba(91, 140, 255, 0.5);
+  --color-primary-line-soft: rgba(91, 140, 255, 0.32);
+  --color-primary-line-strong: rgba(91, 140, 255, 0.42);
+  --color-primary-track: rgba(91, 140, 255, 0.28);
+  --color-accent-ink: #9cbcff;
+
+  --color-success: #4ade9f;
+  --color-success-soft: rgba(18, 183, 106, 0.16);
+  --color-warning: #f6c063;
+  --color-warning-soft: rgba(247, 144, 9, 0.16);
+  --color-danger: #ff8f99;
+  --color-danger-soft: rgba(239, 68, 68, 0.16);
+
+  --color-screen-glow: rgba(91, 140, 255, 0.14);
+  --color-running-line: rgba(91, 140, 255, 0.32);
+  --gradient-running: linear-gradient(180deg, #101b2e 0%, #12203a 100%);
+  --gradient-bubble: linear-gradient(150deg, #2563eb 0%, #1e55dd 100%);
+  --color-hover-glass: rgba(255, 255, 255, 0.06);
+  --color-switch-knob: #e9effb;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 18px 38px -16px rgba(0, 0, 0, 0.65);
+  --shadow-composer: 0 16px 40px -16px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-primary: 0 8px 18px -6px rgba(37, 99, 235, 0.6);
+  --shadow-tabbar: 0 18px 40px -16px rgba(0, 0, 0, 0.7), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --shadow-running: 0 10px 24px -16px rgba(37, 99, 235, 0.6), 0 1px 2px rgba(0, 0, 0, 0.3);
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.11.0] - 2026-12-16
+
+全新品牌标识「月轮海窗」：把原来的「手机 + 信号」图标换成有角色记忆点的鲸鱼娘 PWA 图标与开屏视觉：
+
+- **深海渐变 + 月白舷窗**：靛蓝到皇家蓝的深海渐变做底，月白圆窗像满月也像舷窗，把鲸鱼娘角色从深色里托出来；保留右上角三弧信号（延续旧版「手机远程唤醒电脑」的直觉），左上两颗奶油星芒是唯一的暖色点缀。
+- **全尺寸重绘**：`lib/assets/generate.py` 重写为可复现生成器（3× 超采样），一次生成 6 个图标（`icon-192/512`、`icon-maskable-192/512`、`apple-touch-icon-180`、`favicon-32`）、6 张 iOS 启动图（含纵向同心声呐环、「DSH 移动端」字标与副标）以及浅 / 深底总览 `preview.png`；`--check` 校验尺寸、模式与授权文件是否齐全。
+- **小尺寸与自适应**：应用图标圆角 23%；maskable 图标主体整体缩到 0.74 倍并居中，全部落在 80% 安全圆以内，适配圆形 / 水滴 / 圆角方形遮罩；16–32px 的 favicon 看不到细节，另绘透明圆角蓝块 + 简化白鲸剪影（奶油星芒 + 水珠），浏览器标签页仍可辨认；应用内 `.boot-logo` / `.brand-logo` / `.welcome img` 继续引用 `icon-192.png`，自动换成新图标。
+- **品牌展示板**：新增 `design/logo/logo.html`（1280px 桌面展示 + 手机单列响应式），包含设计概念、浅 / 深底多尺寸、maskable 安全区与圆形 / 圆角方形预览、favicon 浏览器标签模拟、品牌组合、启动图手机样机与色板。
+- **素材署名与授权**：鲸鱼娘形象来自 `fornarwhal/deepseek-whale-girl-icon`（`improved-1.png` 原样副本 `lib/assets/whale-girl.png`），署名与授权见 `lib/assets/NOTICE-whale-girl.md` 与 `LICENSE-whale-girl-CC-BY-NC-SA-4.0.txt`：角色图像及其改编的图标、启动图按 **CC BY-NC-SA 4.0**（署名 · 非商业化 · 相同方式共享）发布，代码仍为 MIT；替换源图后重跑 `generate.py` 即可重新生成全部 PNG。
+
 ## [2.10.0] - 2026-12-16
 
 移动端新增「排队消息」列表，读取会话 `inbox` 投影的 `next-turn` 队列，与电脑端 `session/updateQueue` 行为对齐：

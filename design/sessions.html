@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="dsh-design" content="app 390x844">
+<title>会话 · DSH 移动端</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="screen">
+
+  <c-statusbar></c-statusbar>
+
+  <main class="page-scroll">
+
+    <header class="homehead">
+      <div class="topline">
+        <div class="brand">
+          <span class="brandmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z"/><path d="M19 14c.25 2.1 1.15 3 3.25 3.25-2.1.25-3 1.15-3.25 3.25-.25-2.1-1.15-3-3.25-3.25 2.1-.25 3-1.15 3.25-3.25Z" opacity=".85"/></svg>
+          </span>
+          <span class="brand-txt">
+            <span class="brand-name">DSH 移动端</span>
+            <span class="brand-sub"><i class="led" aria-hidden="true"></i>已连接电脑 · Tailscale</span>
+          </span>
+        </div>
+      </div>
+      <div class="title-row">
+        <h1 class="large-title">会话</h1>
+        <a class="actbtn" href="chat.html" aria-label="新建会话">
+          <svg class="ico" aria-hidden="true"><use href="icons.svg#i-plus"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <label class="searchbar">
+      <svg class="ico" aria-hidden="true"><use href="icons.svg#i-search"/></svg>
+      <input type="search" placeholder="搜索会话、工作区" aria-label="搜索会话、工作区">
+    </label>
+
+    <div class="filterrow">
+      <div class="chips" role="group" aria-label="筛选会话">
+        <button class="chip on" type="button" aria-pressed="true">全部 <span class="n">12</span></button>
+        <button class="chip" type="button" aria-pressed="false">运行中 <span class="n">1</span></button>
+      </div>
+      <button class="sortbtn" type="button" aria-label="列表分组方式：按日期">
+        <svg class="ico" aria-hidden="true"><use href="icons.svg#i-clock"/></svg>
+        按日期
+        <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chevDown"/></svg>
+      </button>
+    </div>
+
+    <section class="list" aria-label="会话列表">
+
+      <div class="sglabel"><span>今天</span><span class="sgn">3</span></div>
+      <div class="sgroup">
+
+        <a class="scard running" href="chat.html?state=running">
+          <span class="savatar" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-spark"/></svg></span>
+          <span class="smain">
+            <span class="stitle">整理今天的会议记录</span>
+            <span class="ssnippet">正在汇总 09:30 产品周会的 6 条待办…</span>
+            <span class="smeta">
+              <span class="runpill"><i class="pulse" aria-hidden="true"></i>运行中</span>
+              <span class="sep" aria-hidden="true"></span><span>alpha</span>
+              <span class="sep" aria-hidden="true"></span><span>4 轮</span>
+            </span>
+          </span>
+          <svg class="schev" aria-hidden="true"><use href="icons.svg#i-chevRight"/></svg>
+        </a>
+
+        <a class="scard" href="chat.html">
+          <span class="savatar" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-chat"/></svg></span>
+          <span class="smain">
+            <span class="stitle">移动端排队消息列表</span>
+            <span class="ssnippet">排队卡已支持编辑、插话发送，正在补回归测试。</span>
+            <span class="smeta">
+              <span>dsh-mobile-access</span>
+              <span class="sep" aria-hidden="true"></span><span>12:36</span>
+              <span class="sep" aria-hidden="true"></span><span>6 轮</span>
+            </span>
+          </span>
+          <svg class="schev" aria-hidden="true"><use href="icons.svg#i-chevRight"/></svg>
+        </a>
+
+        <a class="scard" href="chat.html">
+          <span class="savatar" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-terminal"/></svg></span>
+          <span class="smain">
+            <span class="stitle">排查 Tailscale 断连</span>
+            <span class="ssnippet">已确认是 DERP 中继超时，重启服务后恢复连接。</span>
+            <span class="smeta">
+              <span>ops</span>
+              <span class="sep" aria-hidden="true"></span><span>11:02</span>
+              <span class="sep" aria-hidden="true"></span><span>3 轮</span>
+            </span>
+          </span>
+          <svg class="schev" aria-hidden="true"><use href="icons.svg#i-chevRight"/></svg>
+        </a>
+
+      </div>
+
+      <div class="sglabel"><span>昨天</span><span class="sgn">1</span></div>
+      <div class="sgroup">
+
+        <a class="scard" href="chat.html">
+          <span class="savatar" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-globe"/></svg></span>
+          <span class="smain">
+            <span class="stitle">思考翻译适配</span>
+            <span class="ssnippet">思考区块已支持译文切换，还剩设置页要接入。</span>
+            <span class="smeta">
+              <span>dsh-mobile-access</span>
+              <span class="sep" aria-hidden="true"></span><span>昨天 22:18</span>
+              <span class="sep" aria-hidden="true"></span><span>9 轮</span>
+            </span>
+          </span>
+          <svg class="schev" aria-hidden="true"><use href="icons.svg#i-chevRight"/></svg>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="tabwrap">
+    <c-tabbar active="sessions"></c-tabbar>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+
+</div>
+</body>
+</html>

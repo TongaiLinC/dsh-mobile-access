@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="dsh-design" content="app 390x844">
+<title>插件 · DSH 移动端</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="screen">
+
+  <c-statusbar></c-statusbar>
+
+  <main class="page-scroll">
+
+    <header class="pagehead">
+      <h1 class="large-title">插件</h1>
+      <button class="iconbtn round" type="button" aria-label="刷新插件列表">
+        <svg class="ico" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>
+      </button>
+    </header>
+    <p class="pagesub">电脑端已安装的插件，开关即时生效。</p>
+
+    <label class="searchbar">
+      <svg class="ico" aria-hidden="true"><use href="icons.svg#i-search"/></svg>
+      <input type="search" placeholder="搜索插件名称或包名" aria-label="搜索插件名称或包名">
+    </label>
+
+    <div class="filterrow">
+      <div class="chips" role="group" aria-label="筛选插件">
+        <button class="chip on" type="button" aria-pressed="true">全部 <span class="n">7</span></button>
+        <button class="chip" type="button" aria-pressed="false">已启用 <span class="n">5</span></button>
+        <button class="chip" type="button" aria-pressed="false">官方</button>
+        <button class="chip" type="button" aria-pressed="false">第三方</button>
+      </div>
+    </div>
+
+    <section class="plist" aria-label="插件列表">
+
+      <div class="sglabel"><span>官方插件</span><span class="sgn">4</span></div>
+      <div class="sgroup">
+
+        <article class="pcard">
+          <span class="pico" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-brain"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">思考翻译</h2><span class="ptag is-official">官方</span></div>
+            <p class="pdesc">思考过程实时翻译，可切换原文</p>
+          </div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="启用思考翻译"><span class="knob"></span></button>
+        </article>
+
+        <article class="pcard">
+          <span class="pico" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-chart"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">上下文洞察</h2><span class="ptag is-official">官方</span></div>
+            <p class="pdesc">查看上下文占用与每轮变化</p>
+          </div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="启用上下文洞察"><span class="knob"></span></button>
+        </article>
+
+        <article class="pcard">
+          <span class="pico" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-spark"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">Timeline 任务树</h2><span class="ptag is-official">官方</span></div>
+            <p class="pdesc">长任务拆成可勾选的树状计划</p>
+          </div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="启用 Timeline 任务树"><span class="knob"></span></button>
+        </article>
+
+        <article class="pcard">
+          <span class="pico" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-image"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">App Cast 投屏</h2><span class="ptag is-official">官方</span></div>
+            <p class="pdesc">电脑端的会话画面投到手机上</p>
+          </div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="启用 App Cast 投屏"><span class="knob"></span></button>
+        </article>
+
+      </div>
+
+      <div class="sglabel"><span>第三方插件</span><span class="sgn">3</span></div>
+      <div class="sgroup">
+
+        <article class="pcard">
+          <span class="pico is-neutral" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-plug"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">插件市场</h2><span class="ptag">第三方</span></div>
+            <p class="pdesc">发现、安装与管理社区插件</p>
+          </div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="启用插件市场"><span class="knob"></span></button>
+        </article>
+
+        <article class="pcard">
+          <span class="pico is-neutral" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-forward"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">Fast 模式</h2><span class="ptag">第三方</span></div>
+            <p class="pdesc">更宽并行、更少过渡文字</p>
+          </div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="启用 Fast 模式"><span class="knob"></span></button>
+        </article>
+
+        <article class="pcard">
+          <span class="pico is-neutral" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-wrench"/></svg></span>
+          <div class="pmain">
+            <div class="prow"><h2 class="pname">OpenCode 补丁</h2><span class="ptag">第三方</span></div>
+            <p class="pdesc">适配 Zen / Go，解锁更多模型</p>
+          </div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="启用 OpenCode 补丁"><span class="knob"></span></button>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="tabwrap">
+    <c-tabbar active="plugins"></c-tabbar>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 # 📱 dsh-mobile-access
 
-**DeepSeek Harness 移动端访问插件 · v2.10.0**
+**DeepSeek Harness 移动端访问插件 · v2.11.0**
 
 让手机 / 平板通过局域网、VPN **或 Tailscale 加密隧道**访问 DeepSeek Harness Web GUI，并可**添加到主屏幕当作独立 App 全屏使用**（PWA），桌面端 App 内还内置了**左侧栏「手机远程访问」面板（在「插件」下方）与设置页入口**；内置 **PC 端审批门禁**、**LAN / VPN / 公网自动识别** 与 **网络模式切换**。
 
@@ -266,6 +266,10 @@ E2E_V2=1 E2E_REMOTE_TS=1 node tests/e2e.mjs   # 追加 tailscale serve 真实开
   - **队列展示**：回复运行中时输入区上方显示「排队消息」卡片（计数 + 每条文本 / 图片缩略图 / 文件名称与大小），多条可折叠 / 展开，折叠时提示等待当前回复结束；编辑或操作进行中锁定折叠。
   - **队列操作**：纯文本消息可「编辑」（内联文本框，保存 / 取消，Ctrl+Enter 保存、Esc 取消）、「删除」、「插话发送」（仅运行中可用）；含图片或文件的消息不可编辑并说明原因；子智能体会话按电脑端规则隐藏操作。
   - **发送回显与失败处理**：排队发送后立即出现「发送中…」行，进入 `inbox` 后切换为真实排队行不重复；已开始发送的条目操作失败时给出对应提示，未保存的编辑内容自动放回输入框。
+- **v2.11.0 新增：品牌标识「月轮海窗」（鲸鱼娘 PWA 图标与启动图）**：
+  - **新图标与启动图**：深海蓝渐变底 + 月白圆窗托出鲸鱼娘，保留右上三弧信号与左上奶油星芒；`lib/assets/generate.py` 重写为 3× 超采样生成器，一次产出 6 个图标、6 张 iOS 启动图与总览图，`--check` 校验齐全；应用内启动页、顶栏、欢迎页自动改用新图标。
+  - **小尺寸与自适应**：maskable 图标主体缩小到 0.74 倍并落在 80% 安全圆内；favicon 16–32px 另绘透明圆角方块 + 简化白鲸剪影；应用图标统一 23% 圆角。
+  - **展示板与授权**：新增 `design/logo/logo.html` 品牌展示板（概念、多尺寸浅/深底、遮罩预览、favicon 模拟、品牌组合、启动图样机与色板）；角色素材来自 `fornarwhal/deepseek-whale-girl-icon`，图像及改编图标 / 启动图按 CC BY-NC-SA 4.0（署名、非商用、相同方式共享）发布，详见 `lib/assets/NOTICE-whale-girl.md`；代码仍为 MIT。
 
 ---
 
@@ -290,7 +294,7 @@ dsh-mobile-access/                  # 本仓库即一个可安装的 DSH 插件�
 ├── lib/client.js                   # Client 模块（v2.1 起；v2.2 改为侧边栏页面）：桌面/Web 壳内的「手机远程访问」面板
 ├── lib/pwa.js                      # PWA 资源（manifest / Service Worker / 离线页 / <head> 注入 / 安装引导样式）
 ├── lib/app/                        # v2.3.0 专属移动端界面（app.html / app.css / app.js，原生 ES 模块）
-├── lib/assets/                     # PWA 图标与 iOS 启动图（PNG + generate.py 可复现）
+├── lib/assets/                     # PWA 图标与 iOS 启动图（「月轮海窗」鲸鱼娘品牌标识 v3；PNG + generate.py 可复现 + NOTICE 署名与授权）
 ├── dsh-mobile-access.js            # 动态版源码（code.host 函数体；仍为 v1.0.5 功能）
 ├── tests/                          # E2E 测试（Playwright + 系统 Chrome + 隔离 DSH 实例）
 ├── README.md / README.en.md        # 中英双语说明

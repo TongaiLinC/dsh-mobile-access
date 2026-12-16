@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="dsh-design" content="app 390x844">
+<title>设置 · DSH 移动端</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="screen">
+
+  <c-statusbar></c-statusbar>
+
+  <main class="page-scroll">
+
+    <header class="pagehead">
+      <h1 class="large-title">设置</h1>
+      <button class="iconbtn round" type="button" aria-label="刷新设置">
+        <svg class="ico" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>
+      </button>
+    </header>
+    <p class="pagesub">电脑端 DSH 的偏好设置，改完立即生效。</p>
+
+    <section class="setlist" aria-label="设置项">
+
+      <div class="sglabel">
+        <span>插件设置</span>
+        <a class="seeall" href="plugins.html">全部插件<svg class="ico" aria-hidden="true"><use href="icons.svg#i-chevRight"/></svg></a>
+      </div>
+      <div class="sgroup">
+        <div class="setcard">
+          <details class="setacc" open>
+            <summary>
+              <span class="pico" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-brain"/></svg></span>
+              <span class="acc-ttl">
+                <span class="acc-name">思考翻译</span>
+                <span class="acc-sub">思考过程 · 翻译服务 · 目标语言</span>
+              </span>
+              <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chevDown"/></svg>
+            </summary>
+            <div class="acc-body">
+
+              <div class="setrow">
+                <div class="sr-txt">
+                  <div class="sr-lab">翻译服务</div>
+                  <div class="sr-desc">展开的思考内容会发送给所选服务</div>
+                </div>
+                <span class="select">Bing<svg class="chev" aria-hidden="true"><use href="icons.svg#i-chevDown"/></svg></span>
+              </div>
+
+              <div class="setrow is-col">
+                <div class="sr-txt">
+                  <div class="sr-lab">目标语言</div>
+                  <div class="sr-desc">auto 会跟随手机语言；也可以填语言代码，如 zh、en、ja</div>
+                </div>
+                <div class="tfield">auto</div>
+              </div>
+
+              <p class="setnote">
+                <svg class="ico" aria-hidden="true"><use href="icons.svg#i-info"/></svg>
+                <span>Bing 与 Google 无需 API Key，匿名接口可能会限流。思考内容可能包含私有代码，请留意服务选择。</span>
+              </p>
+
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="sglabel"><span>账号与用量</span></div>
+      <div class="sgroup">
+        <div class="setcard">
+          <div class="setrow is-plain">
+            <div class="sr-txt">
+              <div class="sr-lab">电脑端账号</div>
+              <div class="sr-desc">登录与充值请在电脑端完成</div>
+            </div>
+            <span class="acc-status">未登录</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sglabel"><span>设备</span></div>
+      <div class="sgroup">
+        <div class="setcard">
+          <div class="setrow is-plain">
+            <div class="sr-txt">
+              <div class="sr-lab">已连接的电脑</div>
+              <div class="sr-desc">TongYiLinC 的电脑 · Tailscale 局域网</div>
+            </div>
+            <span class="acc-status is-ok">已连接</span>
+          </div>
+          <div class="setrow is-plain">
+            <div class="sr-txt">
+              <div class="sr-lab">移动端版本</div>
+              <div class="sr-desc">页面由电脑端 DSH 提供并缓存</div>
+            </div>
+            <span class="sr-val">v2.10.0</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="tabwrap">
+    <c-tabbar active="settings"></c-tabbar>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+
+</div>
+</body>
+</html>
